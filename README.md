@@ -4,7 +4,7 @@
 
 Live app: **https://nl-hackerton.github.io/second-look/** (no account, no install; English, Korean and Spanish)
 
-Demo video (captions, no narration): **https://youtu.be/H0IDhVkzkqo**
+Demo video (captions, no narration): **https://youtu.be/dfQe_eh1s9M**
 
 This repository holds the compiled static build of the app (repository root), its source code (`source/app/` for the web app, `source/ml/` for training, evaluation and data-building scripts; MIT License) and its documentation: architecture (`docs/ARCHITECTURE.md`), evaluation (`docs/EVALUATION.md` and `docs/eval/`), the list of unit tests (`docs/TESTS.md`), classifier results (`ml/RESULTS.md`, `ml/DATA.md`) and the model card (`models/second-look-classifier/MODEL_CARD.md`). It was built for the AI for Humanity hackathon (Devpost, December 2026).
 
