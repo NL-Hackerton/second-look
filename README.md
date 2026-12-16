@@ -147,3 +147,7 @@ Training and evaluation scripts are in `source/ml/` (see `ml/DATA.md` and `ml/RE
 2. **Lexicons**: add weighted patterns to `source/app/src/engine/lexicon/en.ts`, `ko.ts` and `es.ts`.
 3. **Drills**: annotate at least one drill per language in `source/app/src/gym/bank/*.json` (UTF-16 offsets; spans must not start or end on whitespace).
 4. **Tests**: add a sample in `source/app/src/engine/samples.ts` that lists the new tactic, then run `npm test`. The suite fails until every language has lexicon coverage and drills for the tactic, every taxonomy field is filled, and the samples detect their listed tactics.
+
+## License
+
+The app source and scripts in `source/` are released under the MIT License (`LICENSE`). Third-party libraries, models and datasets keep their own licenses (see Credits and `ml/DATA.md`); non-commercial and copyleft datasets are used for evaluation only and are not included in this repository.
