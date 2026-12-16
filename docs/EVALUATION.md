@@ -52,7 +52,7 @@ The Check screen combines the rule score and the classifier score with `fuseRisk
 
 Message-level precision / recall / FPR with 95% Wilson intervals for the fused results. Rules: revision `9b91290` for v1 and v2; Korean rules v4 (`02db79d`) for v3, where the rules column shows `9b91290 → v4` when the value changed.
 
-**Frozen test set** (240 real messages, 60 scam + 20 legitimate per language):
+**Frozen test set** (240 messages; English and Korean real, Spanish machine-translated; 60 scam + 20 legitimate per language):
 
 | Language | Rules | Classifier (0.5) | Fused v1 | Fused v2 | **Fused v3 / rules v4 (current)** |
 |---|---|---|---|---|---|
@@ -78,13 +78,13 @@ Message-level precision / recall / FPR with 95% Wilson intervals for the fused r
 | Classifier (0.5) | 0.70 / 0.75 [0.60, 0.86] / 0.33 [0.20, 0.48] | (same model) |
 | Fused | 0.81 / 0.75 [0.60, 0.86] / 0.17 [0.09, 0.32] | **0.89 / 0.78 [0.62, 0.88] / 0.10 [0.04, 0.23]** |
 
-Source: `docs/eval/FUSION.md`; fusion v3 `docs/eval/fusion.json`, fusion v2 `docs/eval/fusion_v2.json`, fusion v1 `docs/eval/fusion_v1.json`, hold-out 2 `docs/eval/fusion_holdout2_ko_4e20bf8.json` and `docs/eval/fusion_holdout2_ko_02db79d.json`. Hold-out sources: English, held-out emails and SMS of `ealvaradob/phishing-dataset`; Korean (both hold-outs), unused rows of `jmjmjm3/kor-smishing-message`; Spanish, SMS Spam Mexico (native Mexican Spanish).
+Source: `docs/eval/FUSION.md`; fusion v3 `docs/eval/fusion.json`, fusion v2 `docs/eval/fusion_v2.json`, fusion v1 `docs/eval/fusion_v1.json`, hold-out 2 `docs/eval/fusion_holdout2_ko_4e20bf8.json` and `docs/eval/fusion_holdout2_ko_02db79d.json`. Hold-out sources: English, held-out emails and SMS of `ealvaradob/phishing-dataset`; Korean (both hold-outs), unused rows of `jmjmjm3/kor-smishing-message`; Spanish, SMS Spam Mexico (native Mexican Spanish, written at least partly by the dataset author, with fictional 555 numbers).
 
 **Weak spots.** Korean false alarms remain the largest open problem. With rules v4 and fusion v3, 10% of legitimate messages on hold-out 2 (4 of 40; it was 7 of 40 with the previous engine), 15% on the test set (was 25%) and 20% on the first hold-out (was 23%) are flagged, mostly by the rules; with 20 or 40 legitimate messages per sample the intervals overlap. Korean fused recall is 0.78 on both hold-outs, below the 0.90 reached on dev, and rules-only recall on the first hold-out fell from 0.72 to 0.68 (the fused recall did not change). Rules alone fail on the English hold-out (recall 0.07): 28 of its 40 scams are long emails cut at 400 characters, while the lexicons target SMS and chat lures; the classifier, trained on other rows of the same email collection, carries this slice in-domain. Spanish recall on native messages is 0.88 after fusion, on a small, partly author-constructed set. Fusion v2 and rules v4 were tuned after earlier test and hold-out results were known; hold-out 2 is the only Korean sample that was unknown when rules v4 were fixed.
 
 ## 3. Evidence spans (why the app highlights what it highlights)
 
-**Reference annotation.** 240 real messages (80 per language; English UCI SMS, Korean `kor-smishing-message`, Spanish machine-translated UCI) were annotated twice, independently, following `ml/spans/GUIDELINES.md`, by two separate LLM runs (Claude Sonnet and GPT-6.3-astra) that never saw the rule engine or its lexicons. The reference is the set of spans both annotators marked.
+**Reference annotation.** 240 messages (80 per language; English UCI SMS, Korean `kor-smishing-message`, Spanish machine-translated UCI) were annotated twice, independently, following `ml/spans/GUIDELINES.md`, by two separate LLM runs (Claude Sonnet and GPT-6.3-astra) that never saw the rule engine or its lexicons. The reference is the set of spans both annotators marked.
 
 | Agreement between the two annotations | Value |
 |---|---|
