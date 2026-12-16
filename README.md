@@ -4,7 +4,9 @@
 
 Live app: **https://nl-hackerton.github.io/second-look/** (no account, no install; English, Korean and Spanish)
 
-This repository holds the compiled static build of the app plus its public documentation: architecture (`docs/ARCHITECTURE.md`), evaluation (`docs/EVALUATION.md` and `docs/eval/`), classifier results (`ml/RESULTS.md`, `ml/DATA.md`) and the model card (`models/second-look-classifier/MODEL_CARD.md`). It was built for the AI for Humanity hackathon (Devpost, December 2026).
+Demo video (captions, no narration): **https://youtu.be/H0IDhVkzkqo**
+
+This repository holds the compiled static build of the app plus its public documentation: architecture (`docs/ARCHITECTURE.md`), evaluation (`docs/EVALUATION.md` and `docs/eval/`), the list of unit tests (`docs/TESTS.md`), classifier results (`ml/RESULTS.md`, `ml/DATA.md`) and the model card (`models/second-look-classifier/MODEL_CARD.md`). It was built for the AI for Humanity hackathon (Devpost, December 2026).
 
 | Check: evidence, tactics and risk | Practice: graded drill from the same message | Korean, phone width |
 |---|---|---|
@@ -48,7 +50,8 @@ Full page with every table and its weak spots: **[docs/EVALUATION.md](docs/EVALU
 - **Evidence spans** against two independent annotations (agreement kappa 0.86): rule-engine span precision 0.51, recall 0.68 with the shipped rules. Highlights are candidates, not verdicts.
 - **Screenshot OCR**: 1.32% character error rate on 198 synthetic phone screenshots (Korean 4.13%).
 - **Accessibility**: axe-core (WCAG 2.2 A/AA) on 6 screens and states × English and Korean × normal and high contrast: 0 violations in 22 of 24 runs, one scroll-position artifact in the other 2 ([docs/eval/A11Y.md](docs/eval/A11Y.md)). Keyboard-only flow, 320 px reflow with the largest text and reduced motion pass. No screen-reader testing yet.
-- **Load**: on a fresh visit the first evidence appears about 0.55 s after navigation (331 KB downloaded); the classifier score follows after about 9 s unthrottled or 41 s on a Fast 4G profile.
+- **Load**: on a fresh visit the first evidence appears about 0.55 s after navigation (331 KB downloaded); the classifier score follows after about 9 s unthrottled or 41 s on a Fast 4G profile. Until then the result is already shown, based on the rules, with the line "AI model check: loading on your device" ([screenshot, live site on Fast 4G with the cache disabled](docs/images/check-model-loading.png)).
+- **Tests**: 288 unit tests in 16 files pass; every test name is listed in [docs/TESTS.md](docs/TESTS.md).
 
 ## Responsible AI
 
@@ -64,17 +67,18 @@ Full page with every table and its weak spots: **[docs/EVALUATION.md](docs/EVALU
 
 Generative AI was used substantially in building this project, under the participant's direction:
 
-- **Code and documentation**: written with AI coding assistants (LLM-based coding agents) following the participant's plan; the participant reviewed, tested and integrated the changes.
+- **Tools**: AI coding agents (Anthropic Claude models run through a terminal agent harness; GPT-6.3-astra used once as an independent annotator).
+- **Code and documentation**: written by the coding agents following the participant's plan; the participant reviewed, tested and integrated the changes.
 - **Synthetic training data**: the English, Korean and Spanish synthetic training messages were generated with Claude (Claude Opus 5.5) as templates and rendered by a script; every row is labelled with its generator (`ml/DATA.md`).
 - **Practice drills**: the drill bank texts and their span annotations were drafted with Claude and reviewed.
 - **Evaluation annotations**: the evidence-span reference set was annotated twice, independently, by two LLM runs (Claude Sonnet and GPT-6.3-astra) that never saw the rule engine or its lexicons; their agreement is reported.
 - **In the app**: by default no generative model runs. The classifier is a fine-tuned encoder that outputs a score; explanations are fixed templates. An experimental plain-words rewording with a small open model (Qwen3.5-0.8B through WebLLM, WebGPU only) is included but off by default: it appears only with `?webllm=1`, receives only tactic names and short masked quotes, and its output is discarded when it adds links, numbers or instructions, or contradicts the risk level. It stays off because 5 of 12 test outputs were discarded and several others were unclear, especially in Korean.
 
-Decisions made by the participant: the problem and target users (older adults and their families, in three languages); the concept of turning the checked message into practice; the eight-tactic taxonomy shared by detection, explanation, practice and evaluation; the privacy architecture (browser only, no server, URL-fragment sharing); the choice of base model, vocabulary trimming and 8-bit quantization to make the model small enough for static hosting; the datasets and their license handling (non-commercial and copyleft data for evaluation only); the evaluation protocol (frozen test set, separate dev set for tuning, independent double annotation, a fresh hold-out measured once); and what to report, including the weak results.
+Written and decided by the participant: the evaluation protocol (frozen test set, separate dev set for tuning, independent double annotation, fresh hold-outs measured once per engine revision); dataset selection and the separation of non-commercial and copyleft data into evaluation only; the limitation statements, including the weak results; the design of the eight-tactic taxonomy shared by detection, explanation, practice and evaluation, and of the Scam Gym; the problem and target users (older adults and their families, in three languages); the concept of turning the checked message into practice; the privacy architecture (browser only, no server, URL-fragment sharing); and the choice of base model, vocabulary trimming and 8-bit quantization to make the model small enough for static hosting.
 
 ## Credits
 
-Built during the hackathon period (December 2026). Third-party components, with the versions in the build:
+Built during the hackathon period (December 5-27, 2026); the third-party models and datasets credited below existed before it. Third-party components, with the versions in the build:
 
 **Libraries**
 
@@ -125,7 +129,7 @@ cd second-look
 python3 -m http.server 8080      # then open http://localhost:8080/
 ```
 
-This repository holds the compiled build plus the evaluation and architecture documents. The source repository (app, training and evaluation scripts, 288 unit tests) is kept private during judging; the evaluation pages below cite the scripts that produced every number.
+This repository holds the compiled build plus the evaluation and architecture documents. The source repository (app, training and evaluation scripts, 288 unit tests) is kept private during judging; the evaluation pages cite the scripts that produced every number, and [docs/TESTS.md](docs/TESTS.md) lists every unit test by name.
 
 ## Adding a new tactic
 
