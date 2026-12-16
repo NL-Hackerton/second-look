@@ -157,7 +157,7 @@ First visit to the live site, fresh browser profile, cache disabled (median of 3
 | Transferred before the first result | 331 KB | 332 KB |
 | Transferred in total (36.2 MB model is 29.9 MB compressed in transit) | 37.8 MB | 37.8 MB |
 
-Source: `docs/eval/load.json` (`ml/fusion/load_timing.mjs`). The rule result does not wait for the model; the classifier score is added when the model is ready, and the app works without it.
+Range over the 3 unthrottled runs: first rule result 545-1,309 ms, classifier score 8.5-13.2 s (the slowest was the first run). Source: `docs/eval/load.json` (`ml/fusion/load_timing.mjs`). The rule result does not wait for the model; the classifier score is added when the model is ready, and the app works without it.
 
 ## 7. Optional LLM rewording (off by default)
 
