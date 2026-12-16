@@ -1,0 +1,197 @@
+{
+  "generated": "2026-12-16T15:12:24.820Z",
+  "script": "ml/fusion/load_timing.mjs",
+  "url": "https://nl-hackerton.github.io/second-look/",
+  "chrome": "Chrome/159.0.8154.59",
+  "runs": [
+    {
+      "throttle": "none",
+      "first_contentful_paint_ms": 960,
+      "check_screen_interactive_ms": 1243,
+      "first_rule_result_ms": 1309,
+      "model_result_ms": 13191,
+      "model_line": "AI model check: 100% likely scam",
+      "transferred_bytes": 37784448,
+      "transferred_bytes_by_phase": {
+        "until_rule_result": 330908,
+        "until_model_result": 37453540
+      },
+      "requests": 24,
+      "largest_transfers": [
+        {
+          "who": "worker",
+          "url": "models/second-look-classifier/onnx/model_quantized.onnx",
+          "bytes": 29861074
+        },
+        {
+          "who": "worker",
+          "url": "assets/ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm",
+          "bytes": 6814025
+        },
+        {
+          "who": "worker",
+          "url": "models/second-look-classifier/tokenizer.json",
+          "bytes": 600103
+        },
+        {
+          "who": "page",
+          "url": "assets/engine-CQswgr6S.js",
+          "bytes": 226493
+        },
+        {
+          "who": "worker",
+          "url": "assets/transformers.web-Rd6TzRQ0.js",
+          "bytes": 157320
+        },
+        {
+          "who": "page",
+          "url": "assets/index-DVrfk_TO.js",
+          "bytes": 84362
+        }
+      ]
+    },
+    {
+      "throttle": "none",
+      "first_contentful_paint_ms": 184,
+      "check_screen_interactive_ms": 475,
+      "first_rule_result_ms": 545,
+      "model_result_ms": 8459,
+      "model_line": "AI model check: 100% likely scam",
+      "transferred_bytes": 37784639,
+      "transferred_bytes_by_phase": {
+        "until_rule_result": 331360,
+        "until_model_result": 37453279
+      },
+      "requests": 24,
+      "largest_transfers": [
+        {
+          "who": "worker",
+          "url": "models/second-look-classifier/onnx/model_quantized.onnx",
+          "bytes": 29860923
+        },
+        {
+          "who": "worker",
+          "url": "assets/ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm",
+          "bytes": 6814000
+        },
+        {
+          "who": "worker",
+          "url": "models/second-look-classifier/tokenizer.json",
+          "bytes": 600151
+        },
+        {
+          "who": "page",
+          "url": "assets/engine-CQswgr6S.js",
+          "bytes": 226472
+        },
+        {
+          "who": "worker",
+          "url": "assets/transformers.web-Rd6TzRQ0.js",
+          "bytes": 157423
+        },
+        {
+          "who": "page",
+          "url": "assets/index-DVrfk_TO.js",
+          "bytes": 84316
+        }
+      ]
+    },
+    {
+      "throttle": "none",
+      "first_contentful_paint_ms": 200,
+      "check_screen_interactive_ms": 491,
+      "first_rule_result_ms": 554,
+      "model_result_ms": 9375,
+      "model_line": "AI model check: 100% likely scam",
+      "transferred_bytes": 37784555,
+      "transferred_bytes_by_phase": {
+        "until_rule_result": 331300,
+        "until_model_result": 37453255
+      },
+      "requests": 24,
+      "largest_transfers": [
+        {
+          "who": "worker",
+          "url": "models/second-look-classifier/onnx/model_quantized.onnx",
+          "bytes": 29860955
+        },
+        {
+          "who": "worker",
+          "url": "assets/ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm",
+          "bytes": 6813989
+        },
+        {
+          "who": "worker",
+          "url": "models/second-look-classifier/tokenizer.json",
+          "bytes": 600213
+        },
+        {
+          "who": "page",
+          "url": "assets/engine-CQswgr6S.js",
+          "bytes": 226758
+        },
+        {
+          "who": "worker",
+          "url": "assets/transformers.web-Rd6TzRQ0.js",
+          "bytes": 157319
+        },
+        {
+          "who": "page",
+          "url": "assets/index-DVrfk_TO.js",
+          "bytes": 84154
+        }
+      ]
+    },
+    {
+      "throttle": "Fast 4G (Chrome preset)",
+      "first_contentful_paint_ms": 752,
+      "check_screen_interactive_ms": 1043,
+      "first_rule_result_ms": 1109,
+      "model_result_ms": 41051,
+      "model_line": "AI model check: 100% likely scam",
+      "transferred_bytes": 37786845,
+      "transferred_bytes_by_phase": {
+        "until_rule_result": 332252,
+        "until_model_result": 37454593
+      },
+      "requests": 24,
+      "largest_transfers": [
+        {
+          "who": "worker",
+          "url": "models/second-look-classifier/onnx/model_quantized.onnx",
+          "bytes": 29861180
+        },
+        {
+          "who": "worker",
+          "url": "assets/ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm",
+          "bytes": 6813999
+        },
+        {
+          "who": "worker",
+          "url": "models/second-look-classifier/tokenizer.json",
+          "bytes": 600071
+        },
+        {
+          "who": "page",
+          "url": "assets/engine-CQswgr6S.js",
+          "bytes": 226499
+        },
+        {
+          "who": "worker",
+          "url": "assets/transformers.web-Rd6TzRQ0.js",
+          "bytes": 157319
+        },
+        {
+          "who": "page",
+          "url": "assets/index-DVrfk_TO.js",
+          "bytes": 84154
+        }
+      ]
+    }
+  ],
+  "fast_4g_profile": {
+    "download": 1012500,
+    "upload": 168750,
+    "latency": 165
+  }
+}

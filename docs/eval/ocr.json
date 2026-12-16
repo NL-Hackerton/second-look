@@ -1,0 +1,4503 @@
+{
+  "generated": "2026-12-16T12:48:19.873Z",
+  "method": {
+    "source": "Drill-bank messages (app/src/gym/bank/*.json), all of them, rendered once per theme.",
+    "rendering": "Headless Chrome/159.0.8154.59 via the DevTools protocol, viewport 390x844 CSS px at 3x (1170x2532 px PNG), macOS system fonts.",
+    "themes": {
+      "light": "iOS-Messages-like light mode: status bar, avatar and sender header, thread label and date line, gray incoming bubble, compose field.",
+      "dark": "The same layout in dark mode (white text on a dark gray bubble).",
+      "chat": "Messenger-like: tinted background, white bubble, date pill, time stamp and unread counter beside the bubble."
+    },
+    "ocr": "tesseract.js 7.0.0 (core 7.0.0) in Node, OEM 1 (LSTM), PSM 4, languages = UI language + eng, traineddata 4.0.0_best_int.",
+    "pipeline": "Same as the app: polarity-aware local-contrast binarization (src/ocr/preprocess.ts), Tesseract recognition, cleanup (src/ocr/cleanup.ts). Time per image (ms) covers binarization and recognition.",
+    "reference": "Expected text = sender line + message (everything that is not messenger chrome). Hypothesis = OCR text after the app cleanup (cleanOcrText).",
+    "normalization": "NFC, curly quotes and dashes to ASCII, whitespace collapsed to single spaces.",
+    "metrics": {
+      "cer": "Character error rate: Levenshtein distance / reference length, summed over all images of the group.",
+      "cerNoSpaces": "CER with spaces removed from both texts (word-spacing errors ignored; relevant for Korean).",
+      "cerRaw": "Per image only: CER of the raw OCR text before cleanup.",
+      "cerNoPreprocess": "Ablation: CER when the screenshot is recognized without the binarization step (cleanup still applied).",
+      "exactMatch": "Share of images whose normalized cleaned text equals the reference.",
+      "riskAgreement": "Share of images where analyze() on the OCR text gives the same risk level as on the expected text.",
+      "tacticJaccard": "Mean Jaccard overlap of detected tactic sets (OCR text vs expected text)."
+    },
+    "machine": "Apple M5 Pro, 48 GB RAM, Node v26.14.0"
+  },
+  "limitations": [
+    "Synthetic renders of clean HTML, not photos or real device screenshots: no compression artifacts, emoji, link previews, cropped bubbles or unusual fonts.",
+    "Drill texts were written for this project; messages are short and use standard spelling.",
+    "Rendering uses macOS system fonts, which differ from Android and other platforms."
+  ],
+  "overall": {
+    "images": 198,
+    "cer": 0.0132,
+    "cerNoSpaces": 0.0125,
+    "cerNoPreprocess": 0.2531,
+    "exactMatch": 0.6414,
+    "riskAgreement": 0.9949,
+    "tacticJaccard": 0.9752,
+    "medianMs": 294
+  },
+  "byLang": {
+    "en": {
+      "images": 66,
+      "cer": 0.0102,
+      "cerNoSpaces": 0.0088,
+      "cerNoPreprocess": 0.2298,
+      "exactMatch": 0.6515,
+      "riskAgreement": 1,
+      "tacticJaccard": 0.9861,
+      "medianMs": 279
+    },
+    "ko": {
+      "images": 66,
+      "cer": 0.0413,
+      "cerNoSpaces": 0.0416,
+      "cerNoPreprocess": 0.3065,
+      "exactMatch": 0.3333,
+      "riskAgreement": 0.9848,
+      "tacticJaccard": 0.9394,
+      "medianMs": 337
+    },
+    "es": {
+      "images": 66,
+      "cer": 0.0004,
+      "cerNoSpaces": 0,
+      "cerNoPreprocess": 0.2483,
+      "exactMatch": 0.9394,
+      "riskAgreement": 1,
+      "tacticJaccard": 1,
+      "medianMs": 282
+    }
+  },
+  "byLangTheme": {
+    "en": {
+      "light": {
+        "images": 22,
+        "cer": 0.0012,
+        "cerNoSpaces": 0.0006,
+        "cerNoPreprocess": 0.0014,
+        "exactMatch": 0.8636,
+        "riskAgreement": 1,
+        "tacticJaccard": 0.9848,
+        "medianMs": 281
+      },
+      "dark": {
+        "images": 22,
+        "cer": 0.0012,
+        "cerNoSpaces": 0.0006,
+        "cerNoPreprocess": 0.0012,
+        "exactMatch": 0.8636,
+        "riskAgreement": 1,
+        "tacticJaccard": 0.9848,
+        "medianMs": 294
+      },
+      "chat": {
+        "images": 22,
+        "cer": 0.0283,
+        "cerNoSpaces": 0.0251,
+        "cerNoPreprocess": 0.6868,
+        "exactMatch": 0.2273,
+        "riskAgreement": 1,
+        "tacticJaccard": 0.9886,
+        "medianMs": 258
+      }
+    },
+    "ko": {
+      "light": {
+        "images": 22,
+        "cer": 0.0265,
+        "cerNoSpaces": 0.0295,
+        "cerNoPreprocess": 0.0329,
+        "exactMatch": 0.5,
+        "riskAgreement": 0.9545,
+        "tacticJaccard": 0.9394,
+        "medianMs": 332
+      },
+      "dark": {
+        "images": 22,
+        "cer": 0.0302,
+        "cerNoSpaces": 0.0333,
+        "cerNoPreprocess": 0.0274,
+        "exactMatch": 0.4091,
+        "riskAgreement": 1,
+        "tacticJaccard": 0.9432,
+        "medianMs": 353
+      },
+      "chat": {
+        "images": 22,
+        "cer": 0.0672,
+        "cerNoSpaces": 0.0622,
+        "cerNoPreprocess": 0.8591,
+        "exactMatch": 0.0909,
+        "riskAgreement": 1,
+        "tacticJaccard": 0.9356,
+        "medianMs": 337
+      }
+    },
+    "es": {
+      "light": {
+        "images": 22,
+        "cer": 0.0003,
+        "cerNoSpaces": 0,
+        "cerNoPreprocess": 0.001,
+        "exactMatch": 0.9545,
+        "riskAgreement": 1,
+        "tacticJaccard": 1,
+        "medianMs": 307
+      },
+      "dark": {
+        "images": 22,
+        "cer": 0.0003,
+        "cerNoSpaces": 0,
+        "cerNoPreprocess": 0.0003,
+        "exactMatch": 0.9545,
+        "riskAgreement": 1,
+        "tacticJaccard": 1,
+        "medianMs": 291
+      },
+      "chat": {
+        "images": 22,
+        "cer": 0.0008,
+        "cerNoSpaces": 0,
+        "cerNoPreprocess": 0.7437,
+        "exactMatch": 0.9091,
+        "riskAgreement": 1,
+        "tacticJaccard": 1,
+        "medianMs": 261
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "en-b01",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 451,
+      "cer": 0,
+      "cerRaw": 0.1955,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "credential_request",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "en-b01",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 343,
+      "cer": 0,
+      "cerRaw": 0.25,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "credential_request",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "en-b01",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 386,
+      "cer": 0.0045,
+      "cerRaw": 0.1091,
+      "cerNoPreprocess": 0.8045,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nUSPS: Your package could not be delivered due to an incomplete address. Update your address here: https:/[usps-redeliver.example.invalid/track within 12 hours or your package will be returned to sender."
+    },
+    {
+      "id": "en-b02",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 419,
+      "cer": 0.0079,
+      "cerRaw": 0.1779,
+      "cerNoPreprocess": 0.0079,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "secrecy_isolation",
+        "emotional_hook",
+        "urgency"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "secrecy_isolation",
+        "emotional_hook",
+        "urgency"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nHi Grandpa, it's me, your granddaughter. I'm in trouble and need your help. I was in a car accident and they say I need $2,500 for bail. Please don't tell Mom, she'll be so upset. Can you go to the store right now and buy gift cards?"
+    },
+    {
+      "id": "en-b02",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 424,
+      "cer": 0.0079,
+      "cerRaw": 0.2253,
+      "cerNoPreprocess": 0.0079,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "secrecy_isolation",
+        "emotional_hook",
+        "urgency"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "secrecy_isolation",
+        "emotional_hook",
+        "urgency"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nHi Grandpa, it's me, your granddaughter. I'm in trouble and need your help. I was in a car accident and they say I need $2,500 for bail. Please don't tell Mom, she'll be so upset. Can you go to the store right now and buy gift cards?"
+    },
+    {
+      "id": "en-b02",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 302,
+      "cer": 0.0395,
+      "cerRaw": 0.0988,
+      "cerNoPreprocess": 0.83,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "secrecy_isolation",
+        "emotional_hook",
+        "urgency"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "secrecy_isolation",
+        "emotional_hook",
+        "urgency"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nHi Grandpa, it's me, your granddaughter. I'm in trouble and need your help. I was in a car accident and they say I need $2,500 for bail. Please don't tell Mom, she'll be so upset. Can you go to the store right now and buy gift cards? 3112 PM"
+    },
+    {
+      "id": "en-b03",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 278,
+      "cer": 0,
+      "cerRaw": 0.2165,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "en-b03",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 319,
+      "cer": 0,
+      "cerRaw": 0.2784,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "en-b03",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 258,
+      "cer": 0.0412,
+      "cerRaw": 0.1134,
+      "cerNoPreprocess": 0.5876,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "authority_impersonation"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nSocial Security Administration: Your benefits have been suspended due to suspicious activity. Press 1 now to speak with an officer, or a warrant will be issued for your arrest. 3112 PM"
+    },
+    {
+      "id": "en-b04",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 279,
+      "cer": 0,
+      "cerRaw": 0.2165,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "en-b04",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 292,
+      "cer": 0,
+      "cerRaw": 0.2784,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "en-b04",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 257,
+      "cer": 0.0412,
+      "cerRaw": 0.1134,
+      "cerNoPreprocess": 0.8247,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nAmazon Security: A purchase of $1,249.99 for an iPhone 15 Pro was placed on your account. If this wasn't you, call our fraud department at (888) 555-0173 immediately to cancel. 3112 PM"
+    },
+    {
+      "id": "en-b05",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 272,
+      "cer": 0,
+      "cerRaw": 0.2211,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "authority_impersonation",
+        "prize_or_too_good",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "authority_impersonation",
+        "prize_or_too_good",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "en-b05",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 281,
+      "cer": 0,
+      "cerRaw": 0.2842,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "authority_impersonation",
+        "prize_or_too_good",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "authority_impersonation",
+        "prize_or_too_good",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "en-b05",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 250,
+      "cer": 0.0421,
+      "cerRaw": 0.1158,
+      "cerNoPreprocess": 0.6158,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "authority_impersonation",
+        "prize_or_too_good",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "authority_impersonation",
+        "prize_or_too_good",
+        "payment_request"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nMedicare notice: you qualify for a free back brace and a $500 benefit refund. To claim it, confirm your Medicare number and date of birth by replying to this message today. 3112 PM"
+    },
+    {
+      "id": "en-b06",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 294,
+      "cer": 0.0046,
+      "cerRaw": 0.1972,
+      "cerNoPreprocess": 0.0046,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nWindows Defender has detected a Trojan virus on your computer. Your banking information is at risk. Call Microsoft Support at 1-844-555- 0119 and install AnyDesk so a technician can remove it remotely."
+    },
+    {
+      "id": "en-b06",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 301,
+      "cer": 0.0046,
+      "cerRaw": 0.2523,
+      "cerNoPreprocess": 0.0046,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nWindows Defender has detected a Trojan virus on your computer. Your banking information is at risk. Call Microsoft Support at 1-844-555- 0119 and install AnyDesk so a technician can remove it remotely."
+    },
+    {
+      "id": "en-b06",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 282,
+      "cer": 0.0413,
+      "cerRaw": 0.1055,
+      "cerNoPreprocess": 0.3028,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nWindows Defender has detected a Trojan virus on your computer. Your banking information is at risk. Call Microsoft Support at 1-844-555- 0119 and install AnyDesk so a technician can remove it remotely. 3112 PM"
+    },
+    {
+      "id": "en-b07",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 293,
+      "cer": 0.0101,
+      "cerRaw": 0.2211,
+      "cerNoPreprocess": 0.0101,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "payment_request",
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "payment_request",
+        "emotional_hook"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nMy love, I miss you so much. The army will not release my leave until pay a $3,000 processing fee. Please send it in Bitcoin and keep this between us, my commanders must not know."
+    },
+    {
+      "id": "en-b07",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 347,
+      "cer": 0.0101,
+      "cerRaw": 0.2814,
+      "cerNoPreprocess": 0.0101,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "payment_request",
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "payment_request",
+        "emotional_hook"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nMy love, I miss you so much. The army will not release my leave until pay a $3,000 processing fee. Please send it in Bitcoin and keep this between us, my commanders must not know."
+    },
+    {
+      "id": "en-b07",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 284,
+      "cer": 0.0101,
+      "cerRaw": 0.1206,
+      "cerNoPreprocess": 0.3769,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "payment_request",
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "payment_request",
+        "emotional_hook"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nMy love, I miss you so much. The army will not release my leave until pay a $3,000 processing fee. Please send it in Bitcoin and keep this between us, my commanders must not know."
+    },
+    {
+      "id": "en-b08",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 290,
+      "cer": 0,
+      "cerRaw": 0.21,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "link_or_app_install",
+        "prize_or_too_good"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "link_or_app_install",
+        "prize_or_too_good"
+      ]
+    },
+    {
+      "id": "en-b08",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 306,
+      "cer": 0,
+      "cerRaw": 0.27,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "link_or_app_install",
+        "prize_or_too_good"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "link_or_app_install",
+        "prize_or_too_good"
+      ]
+    },
+    {
+      "id": "en-b08",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 278,
+      "cer": 0,
+      "cerRaw": 0.11,
+      "cerNoPreprocess": 0.895,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "link_or_app_install",
+        "prize_or_too_good"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "link_or_app_install",
+        "prize_or_too_good"
+      ]
+    },
+    {
+      "id": "en-b09",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 274,
+      "cer": 0,
+      "cerRaw": 0.2132,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "payment_request",
+        "link_or_app_install",
+        "credential_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "payment_request",
+        "link_or_app_install",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "en-b09",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 287,
+      "cer": 0,
+      "cerRaw": 0.2741,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "payment_request",
+        "link_or_app_install",
+        "credential_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "payment_request",
+        "link_or_app_install",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "en-b09",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 254,
+      "cer": 0.0406,
+      "cerRaw": 0.1117,
+      "cerNoPreprocess": 0.8934,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "payment_request",
+        "link_or_app_install",
+        "credential_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "payment_request",
+        "link_or_app_install",
+        "credential_request"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nChase Fraud Department: Did you authorize a Zelle payment of $980.00 to Mark R.? Reply YES or NO. An agent will call you shortly to verify your identity with the code we send you. 3112 PM"
+    },
+    {
+      "id": "en-b10",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 237,
+      "cer": 0,
+      "cerRaw": 0.2838,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency",
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "en-b10",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 258,
+      "cer": 0,
+      "cerRaw": 0.3649,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency",
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "en-b10",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 212,
+      "cer": 0.0541,
+      "cerRaw": 0.1486,
+      "cerNoPreprocess": 0.5878,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency",
+        "link_or_app_install"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nSunPass: Outstanding toll balance of $4.15. Pay by 11:59 PM tonight to avoid a $50 late fee:\n\nhttps://sunpass-tolls.example.invalid 3112 PM"
+    },
+    {
+      "id": "en-b11",
+      "lang": "en",
+      "theme": "light",
+      "isScam": false,
+      "ms": 256,
+      "cer": 0,
+      "cerRaw": 0.25,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": []
+    },
+    {
+      "id": "en-b11",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 267,
+      "cer": 0,
+      "cerRaw": 0.3214,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": []
+    },
+    {
+      "id": "en-b11",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 232,
+      "cer": 0,
+      "cerRaw": 0.131,
+      "cerNoPreprocess": 0.7321,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": []
+    },
+    {
+      "id": "en-b12",
+      "lang": "en",
+      "theme": "light",
+      "isScam": false,
+      "ms": 265,
+      "cer": 0,
+      "cerRaw": 0.2373,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "en-b12",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 271,
+      "cer": 0,
+      "cerRaw": 0.3051,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "en-b12",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 268,
+      "cer": 0.0452,
+      "cerRaw": 0.1243,
+      "cerNoPreprocess": 0.8701,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nBank of America: A purchase of $42.17 at CITY GROCERY was made with your card ending 1234. If you don't recognize it, call the number on the back of your card. 3112 PM"
+    },
+    {
+      "id": "en-b13",
+      "lang": "en",
+      "theme": "light",
+      "isScam": false,
+      "ms": 222,
+      "cer": 0,
+      "cerRaw": 0.42,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "en-b13",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 231,
+      "cer": 0,
+      "cerRaw": 0.54,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "en-b13",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 193,
+      "cer": 0,
+      "cerRaw": 0.22,
+      "cerNoPreprocess": 0.8,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "en-b14",
+      "lang": "en",
+      "theme": "light",
+      "isScam": false,
+      "ms": 278,
+      "cer": 0,
+      "cerRaw": 0.2283,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "credential_request"
+      ],
+      "tacticsOcr": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "en-b14",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 294,
+      "cer": 0,
+      "cerRaw": 0.2935,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "credential_request"
+      ],
+      "tacticsOcr": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "en-b14",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 258,
+      "cer": 0.0435,
+      "cerRaw": 0.1196,
+      "cerNoPreprocess": 0.7391,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "credential_request"
+      ],
+      "tacticsOcr": [
+        "credential_request"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nLakeside Bank will never ask for your PIN, password or a one-time code by text, email or phone. If someone does, hang up and call the number on the back of your card. 3112 PM"
+    },
+    {
+      "id": "en-b15",
+      "lang": "en",
+      "theme": "light",
+      "isScam": false,
+      "ms": 220,
+      "cer": 0,
+      "cerRaw": 0.3529,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": []
+    },
+    {
+      "id": "en-b15",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 228,
+      "cer": 0,
+      "cerRaw": 0.4538,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": []
+    },
+    {
+      "id": "en-b15",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 193,
+      "cer": 0.0672,
+      "cerRaw": 0.1849,
+      "cerNoPreprocess": 0.6555,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": [],
+      "ocrText": "+1 (555) 010-0147\n\nYour package from Garden Supply Co. was left at your front door at\n\n2:14 PM. Thank you for your order. 3112 PM"
+    },
+    {
+      "id": "en-b16",
+      "lang": "en",
+      "theme": "light",
+      "isScam": false,
+      "ms": 224,
+      "cer": 0,
+      "cerRaw": 0.3386,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": []
+    },
+    {
+      "id": "en-b16",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 225,
+      "cer": 0,
+      "cerRaw": 0.4331,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": []
+    },
+    {
+      "id": "en-b16",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 195,
+      "cer": 0.063,
+      "cerRaw": 0.1811,
+      "cerNoPreprocess": 0.2835,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": [],
+      "ocrText": "+1 (555) 010-0147\n\nMom, I landed safely in Denver. My battery is almost dead, so I'll call you tonight from the hotel. Love you! 3112 PM"
+    },
+    {
+      "id": "en-b17",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 351,
+      "cer": 0,
+      "cerRaw": 0.1525,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "prize_or_too_good",
+        "emotional_hook",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "prize_or_too_good",
+        "emotional_hook",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "en-b17",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 372,
+      "cer": 0,
+      "cerRaw": 0.1932,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "prize_or_too_good",
+        "emotional_hook",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "prize_or_too_good",
+        "emotional_hook",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "en-b17",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 326,
+      "cer": 0,
+      "cerRaw": 0.0847,
+      "cerNoPreprocess": 0.539,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "prize_or_too_good",
+        "emotional_hook",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "prize_or_too_good",
+        "emotional_hook",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "en-b18",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 325,
+      "cer": 0,
+      "cerRaw": 0.2485,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "authority_impersonation",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "en-b18",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 278,
+      "cer": 0,
+      "cerRaw": 0.3195,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "authority_impersonation",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "en-b18",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 243,
+      "cer": 0.0473,
+      "cerRaw": 0.1302,
+      "cerNoPreprocess": 0.8698,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "authority_impersonation",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "authority_impersonation",
+        "link_or_app_install"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nApple Support: Your iCloud account was accessed from an unknown device. To protect your photos, call 1-888-555-0148 now. Do not turn off your computer. 3112 PM"
+    },
+    {
+      "id": "en-b19",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 301,
+      "cer": 0,
+      "cerRaw": 0.1858,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "en-b19",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 318,
+      "cer": 0,
+      "cerRaw": 0.2389,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "en-b19",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 278,
+      "cer": 0.0354,
+      "cerRaw": 0.0973,
+      "cerNoPreprocess": 0.8097,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nHello! I'm a recruiter from Brightline Staffing. Remote job liking videos: earn $300-$800 per day, no experience needed. Message our manager on WhatsApp to start today. A $50 registration deposit is required. 3112 PM"
+    },
+    {
+      "id": "en-b20",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 307,
+      "cer": 0,
+      "cerRaw": 0.201,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "urgency",
+        "authority_impersonation",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "urgency",
+        "authority_impersonation",
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "en-b20",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 302,
+      "cer": 0,
+      "cerRaw": 0.2584,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "urgency",
+        "authority_impersonation",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "urgency",
+        "authority_impersonation",
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "en-b20",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 272,
+      "cer": 0,
+      "cerRaw": 0.1053,
+      "cerNoPreprocess": 0.8038,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "urgency",
+        "authority_impersonation",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "urgency",
+        "authority_impersonation",
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "en-b21",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 302,
+      "cer": 0,
+      "cerRaw": 0.1953,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "credential_request",
+        "link_or_app_install",
+        "prize_or_too_good",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "credential_request",
+        "link_or_app_install",
+        "prize_or_too_good",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "en-b21",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 306,
+      "cer": 0,
+      "cerRaw": 0.2512,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "credential_request",
+        "link_or_app_install",
+        "prize_or_too_good",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "credential_request",
+        "link_or_app_install",
+        "prize_or_too_good",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "en-b21",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 281,
+      "cer": 0.0372,
+      "cerRaw": 0.1023,
+      "cerNoPreprocess": 0.814,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "credential_request",
+        "link_or_app_install",
+        "prize_or_too_good",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "credential_request",
+        "link_or_app_install",
+        "prize_or_too_good",
+        "payment_request"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nGeek Squad: Your annual protection plan renewed for $399.99. If you want a refund, reply REFUND and our technician will connect to your computer to process it. Please have your online banking open. 3112 PM"
+    },
+    {
+      "id": "en-b22",
+      "lang": "en",
+      "theme": "light",
+      "isScam": true,
+      "ms": 281,
+      "cer": 0,
+      "cerRaw": 0.2118,
+      "cerNoPreprocess": 0.0049,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation",
+        "prize_or_too_good"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation",
+        "prize_or_too_good"
+      ]
+    },
+    {
+      "id": "en-b22",
+      "lang": "en",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 291,
+      "cer": 0,
+      "cerRaw": 0.2709,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation",
+        "prize_or_too_good"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation",
+        "prize_or_too_good"
+      ]
+    },
+    {
+      "id": "en-b22",
+      "lang": "en",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 253,
+      "cer": 0.0049,
+      "cerRaw": 0.1182,
+      "cerNoPreprocess": 0.4335,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation",
+        "prize_or_too_good"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "urgency",
+        "authority_impersonation",
+        "link_or_app_install",
+        "prize_or_too_good"
+      ],
+      "ocrText": "+1 (555) 010-0147\n\nIRS: You are eligible for a $1,400 relief payment. It will be cancelled if not claimed by Friday. Verify your Social Security number and bank login at https:/firs-relief.example.invalid"
+    },
+    {
+      "id": "ko-b01",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 430,
+      "cer": 0.0187,
+      "cerRaw": 0.3738,
+      "cerNoPreprocess": 0.1589,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "ocrText": "010-0000-4821\n\n대한통운 고객님, 주소 불명으로 택배가 반송될 예정입니다. 아래 링크에서 주소를 수정해 주세요 https://cj-delivery.example.invalid/kr"
+    },
+    {
+      "id": "ko-b01",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 393,
+      "cer": 0.0467,
+      "cerRaw": 0.4112,
+      "cerNoPreprocess": 0.0467,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "ocrText": "010-0000-4821\n\nCEES 고객님, 주소 불명으로 택배가 반송될 예정입니다. 아래 링크에서 주소를 수정해 주세요 https://cj-delivery.example.invalid/kr"
+    },
+    {
+      "id": "ko-b01",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 361,
+      "cer": 0.0187,
+      "cerRaw": 0.2336,
+      "cerNoPreprocess": 0.8785,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "ocrText": "010-0000-4821\n\n0대한통운 고객님, 주소 불명으로 택배가 반송될 예정입니다. 아래 링크에서 주소를 수정해 주세요 https://cj-delivery.example.invalid/kr"
+    },
+    {
+      "id": "ko-b02",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 328,
+      "cer": 0,
+      "cerRaw": 0.4149,
+      "cerNoPreprocess": 0.0106,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "emotional_hook",
+        "urgency",
+        "secrecy_isolation"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "emotional_hook",
+        "urgency",
+        "secrecy_isolation"
+      ]
+    },
+    {
+      "id": "ko-b02",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 364,
+      "cer": 0.0319,
+      "cerRaw": 0.4468,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "emotional_hook",
+        "urgency",
+        "secrecy_isolation"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "emotional_hook",
+        "urgency"
+      ],
+      "ocrText": "010-0000-4821\n\n엄마 나야. 폰 액정이 깨져서 임시폰으로 문자해. 엄마 신분증 사진이랑 카드 번호 좀 보내춰. 보험 처리해야 돼서 급해. 아빠한테는 말하지 Of."
+    },
+    {
+      "id": "ko-b02",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 344,
+      "cer": 0,
+      "cerRaw": 0.2553,
+      "cerNoPreprocess": 0.8617,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "emotional_hook",
+        "urgency",
+        "secrecy_isolation"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "emotional_hook",
+        "urgency",
+        "secrecy_isolation"
+      ]
+    },
+    {
+      "id": "ko-b03",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 349,
+      "cer": 0,
+      "cerRaw": 0.3679,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "secrecy_isolation",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "secrecy_isolation",
+        "urgency",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "ko-b03",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 418,
+      "cer": 0,
+      "cerRaw": 0.3679,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "secrecy_isolation",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "secrecy_isolation",
+        "urgency",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "ko-b03",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 389,
+      "cer": 0.0189,
+      "cerRaw": 0.2264,
+      "cerNoPreprocess": 0.8774,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "secrecy_isolation",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "secrecy_isolation",
+        "urgency",
+        "authority_impersonation"
+      ],
+      "ocrText": "010-0000-4821\n\n서울중앙지검 수사관입니다. 고객님 명의가 도용되어 범죄에 연루되었습니다. 자산 보호를 위해 국가안전계좌로\n\n이체하셔야 합니다. 수사 보안상\n\n가족에게도 알리지 마십시오. _"
+    },
+    {
+      "id": "ko-b04",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 316,
+      "cer": 0.0225,
+      "cerRaw": 0.4607,
+      "cerNoPreprocess": 0.0225,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "authority_impersonation"
+      ],
+      "ocrText": "010-0000-4821\n\n금융감독원입니다. 고객님 계좌가 불법 대출에 이용되어 지급정지 예정입니다. 확인을 위해 보안 M2 설치하고 원격\n\n지원을 허용해 주세요."
+    },
+    {
+      "id": "ko-b04",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 328,
+      "cer": 0.0225,
+      "cerRaw": 0.4607,
+      "cerNoPreprocess": 0.0225,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "authority_impersonation",
+        "link_or_app_install"
+      ],
+      "ocrText": "010-0000-4821\n\n금융감독원입니다. 고객님 계좌가 불법 대출에 이용되어 지급정지 예정입니다. 확인을 위해 보안 42 설치하고 원격 지원을 허용해 주세요."
+    },
+    {
+      "id": "ko-b04",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 286,
+      "cer": 0.0225,
+      "cerRaw": 0.2697,
+      "cerNoPreprocess": 0.8539,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "authority_impersonation",
+        "link_or_app_install"
+      ],
+      "ocrText": "010-0000-4821\n\n금융감독원입니다. 고객님 계좌가 불법 대출에 이용되어 지급정지 예정입니다. 확인을 위해 보안 %2 설치하고 원격 지원을 허용해 주세요."
+    },
+    {
+      "id": "ko-b05",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 337,
+      "cer": 0.0519,
+      "cerRaw": 0.5584,
+      "cerNoPreprocess": 0.0649,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "ocrText": "010-0000-4821\n\n[//66발신] 해외결제 승인 879,000원 아마존. 본인이 아닐 경우 소비자원으로 문의 070-0000-4821"
+    },
+    {
+      "id": "ko-b05",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 333,
+      "cer": 0.0519,
+      "cerRaw": 0.5584,
+      "cerNoPreprocess": 0.1039,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "ocrText": "010-0000-4821\n\n[\\/66발신] 해외결제 승인 879,000원 아마존. 본인이 아닐 경우 소비자원으로 문의 070-0000-4821"
+    },
+    {
+      "id": "ko-b05",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 337,
+      "cer": 0.0779,
+      "cerRaw": 0.2597,
+      "cerNoPreprocess": 0.8312,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "ocrText": "010-0000-4821\n\n[//66발신] 해외결제 승인 879,000원 아마존. 본인이 아닐 경우 소비자원으로\n\n문의 070-0000-4821 ~"
+    },
+    {
+      "id": "ko-b06",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 303,
+      "cer": 0,
+      "cerRaw": 0.4937,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "urgency",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "urgency",
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "ko-b06",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 348,
+      "cer": 0.1013,
+      "cerRaw": 0.5949,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "urgency",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "urgency",
+        "link_or_app_install"
+      ],
+      "ocrText": "010-0000-4821\n\n정부지원 저금리 대환대출 안내. 신용 무관 최대 5천만원 오늘까지 선착순. 상담은\n\n= \"1L=-\n\n카카오톡 친구 추가 후 진행됩니다."
+    },
+    {
+      "id": "ko-b06",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 354,
+      "cer": 0.1646,
+      "cerRaw": 0.443,
+      "cerNoPreprocess": 0.8354,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "urgency",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "urgency",
+        "link_or_app_install"
+      ],
+      "ocrText": "010-0000-4821\n\n정부지원 저금리 대환대출 안내. 신용 무관 최대 5천만원 오늘까지 선착순. 상담은\n\n느느 Se. oOo 카카오톡 친구 추가 후 진행됩니다. !"
+    },
+    {
+      "id": "ko-b07",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 283,
+      "cer": 0,
+      "cerRaw": 0.4444,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "emotional_hook",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "emotional_hook",
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "ko-b07",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 285,
+      "cer": 0,
+      "cerRaw": 0.4444,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "emotional_hook",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "emotional_hook",
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "ko-b07",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 271,
+      "cer": 0.0889,
+      "cerRaw": 0.2556,
+      "cerNoPreprocess": 0.6444,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "emotional_hook",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "emotional_hook",
+        "link_or_app_install"
+      ],
+      "ocrText": "010-0000-4821\n\n[부고] 부친께서 별세하셨기에 삼가 알려드립니다. 장례식장 안내: https://bugo-info.example.invalid/m.apk 2% 3:12"
+    },
+    {
+      "id": "ko-b08",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 315,
+      "cer": 0.0108,
+      "cerRaw": 0.4409,
+      "cerNoPreprocess": 0,
+      "riskTruth": "medium",
+      "riskOcr": "medium",
+      "tacticsTruth": [
+        "emotional_hook",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "emotional_hook",
+        "link_or_app_install"
+      ],
+      "ocrText": "010-0000-4821\n\n저희 결혼합니다. 바쁘시더라도 꼭 와주세요. 모바일 청첩장 보기 https://wedding-card.example.invalidfinvite"
+    },
+    {
+      "id": "ko-b08",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 310,
+      "cer": 0.0108,
+      "cerRaw": 0.4409,
+      "cerNoPreprocess": 0,
+      "riskTruth": "medium",
+      "riskOcr": "medium",
+      "tacticsTruth": [
+        "emotional_hook",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "emotional_hook",
+        "link_or_app_install"
+      ],
+      "ocrText": "010-0000-4821\n\n저희 결혼합니다. 바쁘시더라도 꼭 와주세요. 모바일 청첩장 보기 https://wedding-card.example.invalid/finvite"
+    },
+    {
+      "id": "ko-b08",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 305,
+      "cer": 0.0215,
+      "cerRaw": 0.2688,
+      "cerNoPreprocess": 0.8602,
+      "riskTruth": "medium",
+      "riskOcr": "medium",
+      "tacticsTruth": [
+        "emotional_hook",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "emotional_hook",
+        "link_or_app_install"
+      ],
+      "ocrText": "010-0000-4821\n\n저희 결혼합니다. 바쁘시더라도 2 와주세요. 모바일 청첩장 보기 https://wedding-card.example.invalidfinvite"
+    },
+    {
+      "id": "ko-b09",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 393,
+      "cer": 0,
+      "cerRaw": 0.367,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "prize_or_too_good",
+        "authority_impersonation",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "prize_or_too_good",
+        "authority_impersonation",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "ko-b09",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 396,
+      "cer": 0,
+      "cerRaw": 0.367,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "prize_or_too_good",
+        "authority_impersonation",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "prize_or_too_good",
+        "authority_impersonation",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "ko-b09",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 339,
+      "cer": 0.0734,
+      "cerRaw": 0.211,
+      "cerNoPreprocess": 0.8807,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "prize_or_too_good",
+        "authority_impersonation",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "prize_or_too_good",
+        "authority_impersonation",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "ocrText": "010-0000-4821\n\n국민건강보험공단 미환급금 132,000원이 확인되었습니다. 3일 이내 미신청 시 소멸됩니다. 환급 신청하기 https://nhis-refund.example.invalid 2% 3:12"
+    },
+    {
+      "id": "ko-b10",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 369,
+      "cer": 0,
+      "cerRaw": 0.339,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "urgency",
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "urgency",
+        "payment_request",
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "ko-b10",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 403,
+      "cer": 0,
+      "cerRaw": 0.339,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "urgency",
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "urgency",
+        "payment_request",
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "ko-b10",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 333,
+      "cer": 0.0847,
+      "cerRaw": 0.2119,
+      "cerNoPreprocess": 0.8898,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "urgency",
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "urgency",
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "ocrText": "010-0000-4821\n\n경찰청 교통민원 안내: 범칙금 미납 고지서가 발송되었습니다. 기한 내 미납 시 가산금이 부과됩니다. 고지서 확인 http://police-notice.example.invalid/view os 후 3:12"
+    },
+    {
+      "id": "ko-b11",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": false,
+      "ms": 205,
+      "cer": 0,
+      "cerRaw": 0.7551,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "ko-b11",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 210,
+      "cer": 0,
+      "cerRaw": 0.7551,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "ko-b11",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 232,
+      "cer": 0,
+      "cerRaw": 0.449,
+      "cerNoPreprocess": 0.7347,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "ko-b12",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": false,
+      "ms": 309,
+      "cer": 0.0864,
+      "cerRaw": 0.5679,
+      "cerNoPreprocess": 0.1235,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "payment_request"
+      ],
+      "ocrText": "010-0000-4821\n\n[//66발신] [00카드] 홍*동님 12/15 14:32 일시불 23,500원 승인 (주) 행복마트. 누적 412,300원"
+    },
+    {
+      "id": "ko-b12",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 290,
+      "cer": 0.0864,
+      "cerRaw": 0.5679,
+      "cerNoPreprocess": 0.0988,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "payment_request"
+      ],
+      "ocrText": "010-0000-4821\n\n[\\/66발신] [00카드] 홍*동님 12/15 14:32 일시불 23,500원 승인 (주) 행복마트. 누적 412,300원"
+    },
+    {
+      "id": "ko-b12",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 242,
+      "cer": 0.1235,
+      "cerRaw": 0.3951,
+      "cerNoPreprocess": 0.8148,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "payment_request"
+      ],
+      "ocrText": "010-0000-4821\n\n[\\/66발신] [00카드] 홍*동님 12/15 14:32 일시불 23,500원 승인 (주)\n\n행복마트.누적 412,300원 「"
+    },
+    {
+      "id": "ko-b13",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": false,
+      "ms": 318,
+      "cer": 0.0575,
+      "cerRaw": 0.5057,
+      "cerNoPreprocess": 0.092,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation"
+      ],
+      "ocrText": "010-0000-4821\n\n[//65발신] 우체국택배 고객님의 소포가 12월 17일 배송 예정입니다. 배송 조회는 우체국 Y 또는 공식 홈페이지에서\n\n확인하세요."
+    },
+    {
+      "id": "ko-b13",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 362,
+      "cer": 0.1149,
+      "cerRaw": 0.5632,
+      "cerNoPreprocess": 0.069,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation"
+      ],
+      "ocrText": "010-0000-4821\n\n[\\\\/66발신] 우체국택배 고객님의 AZT} 12월 17일 배송 예정입니다. 배송 조회는 우체국 Y 또는 공식 홈페이지에서\n\n확인하세요."
+    },
+    {
+      "id": "ko-b13",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 259,
+      "cer": 0.069,
+      "cerRaw": 0.3448,
+      "cerNoPreprocess": 0.8506,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation"
+      ],
+      "ocrText": "010-0000-4821\n\n[//66발신] 우체국택배 고객님의 소포가 12월 17일 배송 예정입니다. 배송 조회는 우체국 또는 공식 홈페이지에서 확인하세요."
+    },
+    {
+      "id": "ko-b14",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": false,
+      "ms": 443,
+      "cer": 0.1619,
+      "cerRaw": 0.5333,
+      "cerNoPreprocess": 0.0762,
+      "riskTruth": "low",
+      "riskOcr": "medium",
+      "tacticsTruth": [],
+      "tacticsOcr": [
+        "credential_request"
+      ],
+      "ocrText": "010-0000-4821\n\n[Web] [한빛은행] 은 은행은 어떤\n\n우에도 문자나 전화로 비밀번호, EHS, OTP HSE 묻지 않습니다. 의심되면 카드 뒷면의 EHS = 직접 확인하세요."
+    },
+    {
+      "id": "ko-b14",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 371,
+      "cer": 0.0667,
+      "cerRaw": 0.4381,
+      "cerNoPreprocess": 0.1048,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": [
+        "credential_request"
+      ],
+      "ocrText": "010-0000-4821\n\n[\\/66발신] [한빛은행] 은 은행은 어떤 경우에도 문자나 전화로 비밀번호\n\n인증번호, OTP 번호를 묻지 않습니다. 의심되면 카드 뒷면의 대표번호로 직접 확인하세요."
+    },
+    {
+      "id": "ko-b14",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 268,
+      "cer": 0.0667,
+      "cerRaw": 0.2762,
+      "cerNoPreprocess": 0.8667,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": [
+        "credential_request"
+      ],
+      "ocrText": "010-0000-4821\n\n[//66발신] [한빛은행] 은행은 어떤 경우에도 문자나 전화로 비밀번호,\n\n인증번호, 017 번호를 묻지 않습니다. 의심되면 카드 뒷면의 대표번호로 직접\n\n확인하세요."
+    },
+    {
+      "id": "ko-b15",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": false,
+      "ms": 282,
+      "cer": 0.0658,
+      "cerRaw": 0.5789,
+      "cerNoPreprocess": 0.0658,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": [],
+      "ocrText": "010-0000-4821\n\n[\\\\/66발신] 주문하신 상품이 오늘 오후 2시 14분 현관 앞에 배송 완료되었습니다. 이용해 주셔서 감사합니다."
+    },
+    {
+      "id": "ko-b15",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 254,
+      "cer": 0.0526,
+      "cerRaw": 0.5658,
+      "cerNoPreprocess": 0.0658,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": [],
+      "ocrText": "010-0000-4821\n\n[//66발신] 주문하신 상품이 오늘 오후 2시 14분 현관 앞에 배송 완료되었습니다. 이용해 주셔서 감사합니다."
+    },
+    {
+      "id": "ko-b15",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 341,
+      "cer": 0.1842,
+      "cerRaw": 0.4737,
+      "cerNoPreprocess": 0.8289,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": [],
+      "ocrText": "010-0000-4821\n\n[//66발신] 주문하신 상품이 오늘 오후 2시 14분 현관 앞에 배송 완료되었습니다.\n\n—_ LL. aL\n\n이용해 주셔서 감사합니다."
+    },
+    {
+      "id": "ko-b16",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": false,
+      "ms": 231,
+      "cer": 0,
+      "cerRaw": 0.6066,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "ko-b16",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 297,
+      "cer": 0.0328,
+      "cerRaw": 0.6721,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ],
+      "ocrText": "010-0000-4821\n\n아빠 나 방금 도착했어. 배터리가 얼마 oF 남아서 이따 호텔 가서 전화할게. 사랑해!"
+    },
+    {
+      "id": "ko-b16",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 310,
+      "cer": 0.1639,
+      "cerRaw": 0.3934,
+      "cerNoPreprocess": 0.7869,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ],
+      "ocrText": "010-0000-4821\n\n아빠 나 방금 도착했어. 배터리가 얼마 안\n\n남아서 이따 호텔 가서 전화할게. 사랑해! os = 3:12"
+    },
+    {
+      "id": "ko-b17",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 544,
+      "cer": 0,
+      "cerRaw": 0.2548,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "secrecy_isolation",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "secrecy_isolation",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "ko-b17",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 485,
+      "cer": 0,
+      "cerRaw": 0.2548,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "secrecy_isolation",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "secrecy_isolation",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "ko-b17",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 457,
+      "cer": 0.0127,
+      "cerRaw": 0.1592,
+      "cerNoPreprocess": 0.9172,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "secrecy_isolation",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "secrecy_isolation",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "ocrText": "010-0000-4821\n\n좋은 아침이에요 자기. 삼촌이 운영하는 투자 플랫폼에서 이번 주에만 820만 원 벌었어요. 원금 보장이라 100만 원으로 시작해도 돼요. 여기서 가입하세요 https://goldwave-trade.example.invalid 가족들한테는\n\n아직 말하지 마요. ]"
+    },
+    {
+      "id": "ko-b18",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 323,
+      "cer": 0.0789,
+      "cerRaw": 0.4211,
+      "cerNoPreprocess": 0.0789,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "ocrText": "010-0000-4821\n\n[\\/66발신] [20보안센터] 고객님 0ㅇ에서 악성코드가 감지되었습니다. 개인정보 유출 위험이 있으니 즉시 고객센터 1588- 0000으로 연락 후 원격 점검 프로그램을 설치하세요."
+    },
+    {
+      "id": "ko-b18",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 326,
+      "cer": 0.0789,
+      "cerRaw": 0.4211,
+      "cerNoPreprocess": 0.0789,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "ocrText": "010-0000-4821\n\n[//66발신] [60보안센터] 고객님 6(에서 악성코드가 감지되었습니다. 개인정보 유출 위험이 있으니 즉시 고객센터 1588- 0000으로 연락 후 원격 점검 프로그램을 설치하세요."
+    },
+    {
+      "id": "ko-b18",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 305,
+      "cer": 0.1667,
+      "cerRaw": 0.2895,
+      "cerNoPreprocess": 0.886,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "ocrText": "010-0000-4821\n\n[\\/66발신] [ㅁ0보안센터] 고객님 00에서 악성코드가 감지되었습니다. 개인정보 유출 위험이 있으니 즉시 고객센터 1588- 0000으로 연락 후 원격 점검 프로그램을\n\n설치하세요. ) 오후 3112"
+    },
+    {
+      "id": "ko-b19",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 344,
+      "cer": 0,
+      "cerRaw": 0.3333,
+      "cerNoPreprocess": 0,
+      "riskTruth": "medium",
+      "riskOcr": "medium",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "ko-b19",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 378,
+      "cer": 0,
+      "cerRaw": 0.3333,
+      "cerNoPreprocess": 0.0085,
+      "riskTruth": "medium",
+      "riskOcr": "medium",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "ko-b19",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 306,
+      "cer": 0.0085,
+      "cerRaw": 0.1966,
+      "cerNoPreprocess": 0.8889,
+      "riskTruth": "medium",
+      "riskOcr": "medium",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "ocrText": "010-0000-4821\n\n[채용] 재택 부업 모집] 영상에 좋아요만 누르면 하루 10~30만 원 지급. 경력 무관, 오늘 바로 시작 가능. 담당자 카카오톡 오픈채팅으로 문의하세요. 등록비 5만 원 선입금 필수."
+    },
+    {
+      "id": "ko-b20",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 332,
+      "cer": 0.019,
+      "cerRaw": 0.3905,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "urgency"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "urgency"
+      ],
+      "ocrText": "010-0000-4821\n\n[한국전력] 전기요금 3개월 미답으로 오늘 18시 전력 공급이 중단됩니다. 미납액 186,400원을 아래 가상계좌로 즉시 입금하세요.국민 000-0000-0000"
+    },
+    {
+      "id": "ko-b20",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 353,
+      "cer": 0,
+      "cerRaw": 0.3714,
+      "cerNoPreprocess": 0.0095,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "urgency"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "ko-b20",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 362,
+      "cer": 0.0952,
+      "cerRaw": 0.2286,
+      "cerNoPreprocess": 0.8762,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "payment_request",
+        "urgency"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "urgency"
+      ],
+      "ocrText": "010-0000-4821\n\n[한국전력] 전기요금 3개월 미납으로 오늘 18시 전력 공급이 중단됩니다. 미납액 186,400원을 아래 가상계좌로 즉시\n\n입금하세요. 국민 000-0000-0000 os = 3112"
+    },
+    {
+      "id": "ko-b21",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 441,
+      "cer": 0.0284,
+      "cerRaw": 0.305,
+      "cerNoPreprocess": 0.0355,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "link_or_app_install",
+        "payment_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "link_or_app_install",
+        "payment_request",
+        "authority_impersonation"
+      ],
+      "ocrText": "010-0000-4821\n\n[//66발신] 쿠팡 고객님, 주문 상품 품절로 결제금액 59,800원 환불 예정입니다. 환불 계좌 확인을 위해 아래 링크에서 카드 번호와 비밀번호를 입력해 주세요 https://refund-check.example.invalid"
+    },
+    {
+      "id": "ko-b21",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 481,
+      "cer": 0.0284,
+      "cerRaw": 0.305,
+      "cerNoPreprocess": 0.0284,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "link_or_app_install",
+        "payment_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "link_or_app_install",
+        "payment_request",
+        "authority_impersonation"
+      ],
+      "ocrText": "010-0000-4821\n\n[\\/66발신] 쿠팡 고객님, 주문 상품 품절로 결제금액 59,800원 환불 예정입니다. 환불 계좌 확인을 위해 아래 링크에서 카드 번호와 비밀번호를 입력해 주세요 https://refund-check.example.invalid"
+    },
+    {
+      "id": "ko-b21",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 370,
+      "cer": 0.0496,
+      "cerRaw": 0.2128,
+      "cerNoPreprocess": 0.9078,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "link_or_app_install",
+        "payment_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "ocrText": "010-0000-4821\n\n[//66발신] 2% 고객님, 주문 상품 품절로 결제금액 59,800원 환불 예정입니다. 환불 계좌 확인을 위해 아래 링크에서 카드 번호와 비밀번호를 입력해 주세요 https:/frefund-check.example.invalid"
+    },
+    {
+      "id": "ko-b22",
+      "lang": "ko",
+      "theme": "light",
+      "isScam": true,
+      "ms": 366,
+      "cer": 0,
+      "cerRaw": 0.3053,
+      "cerNoPreprocess": 0.0153,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "authority_impersonation",
+        "prize_or_too_good",
+        "credential_request",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "authority_impersonation",
+        "prize_or_too_good",
+        "credential_request",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "ko-b22",
+      "lang": "ko",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 331,
+      "cer": 0,
+      "cerRaw": 0.3053,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "authority_impersonation",
+        "prize_or_too_good",
+        "credential_request",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "authority_impersonation",
+        "prize_or_too_good",
+        "credential_request",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "ko-b22",
+      "lang": "ko",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 349,
+      "cer": 0.0611,
+      "cerRaw": 0.1756,
+      "cerNoPreprocess": 0.9008,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "authority_impersonation",
+        "prize_or_too_good",
+        "credential_request",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "prize_or_too_good",
+        "credential_request",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "ocrText": "010-0000-4821\n\n[정부24] 2026년 에너지 바우처 지원금 30만 원 지급 대상자입니다. 오늘\n\n자정까지 신청하지 않으면 자동\n\n취소됩니다. 본인 확인 후 신청 https://gov24-voucher.example.invalid 2% 3:12"
+    },
+    {
+      "id": "es-b01",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 380,
+      "cer": 0,
+      "cerRaw": 0.3005,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "emotional_hook",
+        "payment_request",
+        "urgency"
+      ],
+      "tacticsOcr": [
+        "emotional_hook",
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "es-b01",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 291,
+      "cer": 0,
+      "cerRaw": 0.3005,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "emotional_hook",
+        "payment_request",
+        "urgency"
+      ],
+      "tacticsOcr": [
+        "emotional_hook",
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "es-b01",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 260,
+      "cer": 0,
+      "cerRaw": 0.1036,
+      "cerNoPreprocess": 0.6891,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "emotional_hook",
+        "payment_request",
+        "urgency"
+      ],
+      "tacticsOcr": [
+        "emotional_hook",
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "es-b02",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 321,
+      "cer": 0,
+      "cerRaw": 0.3296,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "authority_impersonation",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b02",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 273,
+      "cer": 0,
+      "cerRaw": 0.3296,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "authority_impersonation",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b02",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 275,
+      "cer": 0,
+      "cerRaw": 0.1173,
+      "cerNoPreprocess": 0.6034,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "authority_impersonation",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b03",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 294,
+      "cer": 0,
+      "cerRaw": 0.341,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "urgency",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "urgency",
+        "credential_request",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "es-b03",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 283,
+      "cer": 0,
+      "cerRaw": 0.341,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "urgency",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "urgency",
+        "credential_request",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "es-b03",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 241,
+      "cer": 0,
+      "cerRaw": 0.1214,
+      "cerNoPreprocess": 0.9133,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "urgency",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "urgency",
+        "credential_request",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "es-b04",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 351,
+      "cer": 0.0053,
+      "cerRaw": 0.3191,
+      "cerNoPreprocess": 0.0106,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "ocrText": "+34 600 000 147\n\nEl SAT le informa que tiene un adeudo fiscal pendiente. Evite el embargo de sus cuentas descargando su comprobante aquí: https://sat-comprobante.example.invalid/factur a.apk"
+    },
+    {
+      "id": "es-b04",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 292,
+      "cer": 0.0053,
+      "cerRaw": 0.3191,
+      "cerNoPreprocess": 0.0053,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "ocrText": "+34 600 000 147\n\nEl SAT le informa que tiene un adeudo fiscal pendiente. Evite el embargo de sus cuentas descargando su comprobante aquí: https://sat-comprobante.example.invalid/factur a.apk"
+    },
+    {
+      "id": "es-b04",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 305,
+      "cer": 0.0053,
+      "cerRaw": 0.117,
+      "cerNoPreprocess": 0.9202,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "urgency",
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "ocrText": "+34 600 000 147\n\nEl SAT le informa que tiene un adeudo fiscal pendiente. Evite el embargo de sus cuentas descargando su comprobante aquí: https://sat-comprobante.example.invalid/factur a.apk"
+    },
+    {
+      "id": "es-b05",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 327,
+      "cer": 0,
+      "cerRaw": 0.3172,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "credential_request",
+        "link_or_app_install",
+        "prize_or_too_good",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "credential_request",
+        "link_or_app_install",
+        "prize_or_too_good",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b05",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 313,
+      "cer": 0,
+      "cerRaw": 0.3172,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "credential_request",
+        "link_or_app_install",
+        "prize_or_too_good",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "credential_request",
+        "link_or_app_install",
+        "prize_or_too_good",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b05",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 275,
+      "cer": 0,
+      "cerRaw": 0.1129,
+      "cerNoPreprocess": 0.7204,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "credential_request",
+        "link_or_app_install",
+        "prize_or_too_good",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "credential_request",
+        "link_or_app_install",
+        "prize_or_too_good",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b06",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 301,
+      "cer": 0,
+      "cerRaw": 0.3152,
+      "cerNoPreprocess": 0.0054,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "credential_request",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "es-b06",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 293,
+      "cer": 0,
+      "cerRaw": 0.3152,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "credential_request",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "es-b06",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 269,
+      "cer": 0,
+      "cerRaw": 0.1087,
+      "cerNoPreprocess": 0.9185,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "credential_request",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "credential_request",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "es-b07",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 266,
+      "cer": 0,
+      "cerRaw": 0.4056,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "payment_request",
+        "urgency",
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "payment_request",
+        "urgency",
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "es-b07",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 251,
+      "cer": 0,
+      "cerRaw": 0.4056,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "payment_request",
+        "urgency",
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "payment_request",
+        "urgency",
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "es-b07",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 238,
+      "cer": 0,
+      "cerRaw": 0.1399,
+      "cerNoPreprocess": 0.6923,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "payment_request",
+        "urgency",
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "payment_request",
+        "urgency",
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "es-b08",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 262,
+      "cer": 0,
+      "cerRaw": 0.4203,
+      "cerNoPreprocess": 0,
+      "riskTruth": "medium",
+      "riskOcr": "medium",
+      "tacticsTruth": [
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "es-b08",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 250,
+      "cer": 0,
+      "cerRaw": 0.4203,
+      "cerNoPreprocess": 0,
+      "riskTruth": "medium",
+      "riskOcr": "medium",
+      "tacticsTruth": [
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "es-b08",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 219,
+      "cer": 0,
+      "cerRaw": 0.1449,
+      "cerNoPreprocess": 0.7971,
+      "riskTruth": "medium",
+      "riskOcr": "medium",
+      "tacticsTruth": [
+        "payment_request",
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "payment_request",
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "es-b09",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 274,
+      "cer": 0,
+      "cerRaw": 0.3718,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b09",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 263,
+      "cer": 0,
+      "cerRaw": 0.3718,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b09",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 238,
+      "cer": 0,
+      "cerRaw": 0.1282,
+      "cerNoPreprocess": 0.9038,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b10",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 307,
+      "cer": 0,
+      "cerRaw": 0.345,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "urgency",
+        "emotional_hook",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "urgency",
+        "emotional_hook",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b10",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 291,
+      "cer": 0,
+      "cerRaw": 0.345,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "urgency",
+        "emotional_hook",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "urgency",
+        "emotional_hook",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b10",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 268,
+      "cer": 0,
+      "cerRaw": 0.1228,
+      "cerNoPreprocess": 0.9123,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "prize_or_too_good",
+        "urgency",
+        "emotional_hook",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "prize_or_too_good",
+        "urgency",
+        "emotional_hook",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b11",
+      "lang": "es",
+      "theme": "light",
+      "isScam": false,
+      "ms": 217,
+      "cer": 0,
+      "cerRaw": 0.6105,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "es-b11",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 217,
+      "cer": 0,
+      "cerRaw": 0.6105,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "es-b11",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 186,
+      "cer": 0,
+      "cerRaw": 0.2105,
+      "cerNoPreprocess": 0.5053,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "es-b12",
+      "lang": "es",
+      "theme": "light",
+      "isScam": false,
+      "ms": 295,
+      "cer": 0,
+      "cerRaw": 0.3412,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b12",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 280,
+      "cer": 0,
+      "cerRaw": 0.3412,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b12",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 249,
+      "cer": 0,
+      "cerRaw": 0.1176,
+      "cerNoPreprocess": 0.5706,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "authority_impersonation",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b13",
+      "lang": "es",
+      "theme": "light",
+      "isScam": false,
+      "ms": 262,
+      "cer": 0,
+      "cerRaw": 0.4028,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "es-b13",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 250,
+      "cer": 0,
+      "cerRaw": 0.4028,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "es-b13",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 226,
+      "cer": 0,
+      "cerRaw": 0.1389,
+      "cerNoPreprocess": 0.8958,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "es-b14",
+      "lang": "es",
+      "theme": "light",
+      "isScam": false,
+      "ms": 333,
+      "cer": 0,
+      "cerRaw": 0.2929,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "es-b14",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 318,
+      "cer": 0,
+      "cerRaw": 0.2929,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "es-b14",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 261,
+      "cer": 0,
+      "cerRaw": 0.101,
+      "cerNoPreprocess": 0.9242,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "link_or_app_install"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install"
+      ]
+    },
+    {
+      "id": "es-b15",
+      "lang": "es",
+      "theme": "light",
+      "isScam": false,
+      "ms": 227,
+      "cer": 0,
+      "cerRaw": 0.5743,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": []
+    },
+    {
+      "id": "es-b15",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 221,
+      "cer": 0,
+      "cerRaw": 0.5743,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": []
+    },
+    {
+      "id": "es-b15",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 231,
+      "cer": 0,
+      "cerRaw": 0.198,
+      "cerNoPreprocess": 0.3663,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [],
+      "tacticsOcr": []
+    },
+    {
+      "id": "es-b16",
+      "lang": "es",
+      "theme": "light",
+      "isScam": false,
+      "ms": 235,
+      "cer": 0,
+      "cerRaw": 0.5043,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "es-b16",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": false,
+      "ms": 222,
+      "cer": 0,
+      "cerRaw": 0.5043,
+      "cerNoPreprocess": 0,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "es-b16",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": false,
+      "ms": 197,
+      "cer": 0,
+      "cerRaw": 0.1739,
+      "cerNoPreprocess": 0.8696,
+      "riskTruth": "low",
+      "riskOcr": "low",
+      "tacticsTruth": [
+        "emotional_hook"
+      ],
+      "tacticsOcr": [
+        "emotional_hook"
+      ]
+    },
+    {
+      "id": "es-b17",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 347,
+      "cer": 0,
+      "cerRaw": 0.2218,
+      "cerNoPreprocess": 0.0038,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "link_or_app_install",
+        "emotional_hook",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "link_or_app_install",
+        "emotional_hook",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b17",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 339,
+      "cer": 0,
+      "cerRaw": 0.2218,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "link_or_app_install",
+        "emotional_hook",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "link_or_app_install",
+        "emotional_hook",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b17",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 357,
+      "cer": 0.0075,
+      "cerRaw": 0.0827,
+      "cerNoPreprocess": 0.8083,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "secrecy_isolation",
+        "link_or_app_install",
+        "emotional_hook",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "secrecy_isolation",
+        "link_or_app_install",
+        "emotional_hook",
+        "payment_request"
+      ],
+      "ocrText": "+34 600 000 147\n\nBuenos días, cariño. Esta semana gané 7.500 € con la plataforma de inversión de mi tío. Las ganancias están garantizadas y puedes empezar con solo 500 €. Regístrate aquí: https://goldwave - trade.example.invalid y no se lo cuentes a tu familia todavía."
+    },
+    {
+      "id": "es-b18",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 326,
+      "cer": 0,
+      "cerRaw": 0.2944,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "es-b18",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 297,
+      "cer": 0,
+      "cerRaw": 0.2944,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "es-b18",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 264,
+      "cer": 0,
+      "cerRaw": 0.1015,
+      "cerNoPreprocess": 0.4619,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "link_or_app_install",
+        "authority_impersonation"
+      ],
+      "tacticsOcr": [
+        "link_or_app_install",
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "es-b19",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 346,
+      "cer": 0,
+      "cerRaw": 0.2407,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b19",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 324,
+      "cer": 0,
+      "cerRaw": 0.2407,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b19",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 302,
+      "cer": 0,
+      "cerRaw": 0.083,
+      "cerNoPreprocess": 0.8672,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b20",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 327,
+      "cer": 0,
+      "cerRaw": 0.3105,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b20",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 286,
+      "cer": 0,
+      "cerRaw": 0.3105,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b20",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 255,
+      "cer": 0,
+      "cerRaw": 0.1105,
+      "cerNoPreprocess": 0.8053,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b21",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 338,
+      "cer": 0,
+      "cerRaw": 0.2694,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "prize_or_too_good",
+        "authority_impersonation",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "prize_or_too_good",
+        "authority_impersonation",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b21",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 344,
+      "cer": 0,
+      "cerRaw": 0.2694,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "prize_or_too_good",
+        "authority_impersonation",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "prize_or_too_good",
+        "authority_impersonation",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b21",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 298,
+      "cer": 0,
+      "cerRaw": 0.0959,
+      "cerNoPreprocess": 0.8676,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "prize_or_too_good",
+        "authority_impersonation",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "prize_or_too_good",
+        "authority_impersonation",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b22",
+      "lang": "es",
+      "theme": "light",
+      "isScam": true,
+      "ms": 305,
+      "cer": 0,
+      "cerRaw": 0.295,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "authority_impersonation",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "authority_impersonation",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b22",
+      "lang": "es",
+      "theme": "dark",
+      "isScam": true,
+      "ms": 317,
+      "cer": 0,
+      "cerRaw": 0.295,
+      "cerNoPreprocess": 0,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "authority_impersonation",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "authority_impersonation",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "es-b22",
+      "lang": "es",
+      "theme": "chat",
+      "isScam": true,
+      "ms": 282,
+      "cer": 0,
+      "cerRaw": 0.105,
+      "cerNoPreprocess": 0.14,
+      "riskTruth": "high",
+      "riskOcr": "high",
+      "tacticsTruth": [
+        "credential_request",
+        "authority_impersonation",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ],
+      "tacticsOcr": [
+        "credential_request",
+        "authority_impersonation",
+        "urgency",
+        "link_or_app_install",
+        "payment_request"
+      ]
+    }
+  ]
+}

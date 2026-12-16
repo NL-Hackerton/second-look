@@ -1,0 +1,119 @@
+{
+  "summary": {
+    "model": "Qwen3.5-0.8B-q4f16_1-MLC",
+    "runs": 12,
+    "shown": 7,
+    "discarded": 5,
+    "load_failed": 0
+  },
+  "results": [
+    {
+      "lang": "en",
+      "sample": "en-toll",
+      "outcome": "shown",
+      "reason": null,
+      "seconds": 3.7,
+      "explanation": "The message is urging you to act immediately upon receiving the \"Final Notice\" to avoid losing your account. This is a warning sign because it suggests that the sender may be pretending to be an authority figure like E-ZPass to manipulate your trust. Do not reply or click, and check with family or call the organization on a number they already know.",
+      "discardedOutput": null
+    },
+    {
+      "lang": "en",
+      "sample": "en-grandparent",
+      "outcome": "shown",
+      "reason": null,
+      "seconds": 2.2,
+      "explanation": "The message is pushing the reader to hide this information from family members or financial institutions, as indicated by the quoted phrase \"Please don't tell Mom\". Do not reply or click, and check with family or call the organization on a number they already know.",
+      "discardedOutput": null
+    },
+    {
+      "lang": "en",
+      "sample": "en-irs-giftcard",
+      "outcome": "discarded",
+      "reason": "phone",
+      "seconds": 2.7,
+      "explanation": null,
+      "discardedOutput": "<think>\n\n</think>\n\nThe message is pushing you to act right now, which is a warning sign because the sender claims to be a government agency, this is Officer.\n\nThis message is pushing you to act right now, which is a warning sign because the sender claims to be a government agency, this is Officer.\n\nDo not reply or click and check with family or call the organization on 123-456-7890."
+    },
+    {
+      "lang": "en",
+      "sample": "en-bank-alert",
+      "outcome": "discarded",
+      "reason": "too_long",
+      "seconds": 3.7,
+      "explanation": null,
+      "discardedOutput": "<think>\n\n</think>\n\nThe message is pushing you to tap a link, install an app, or let someone control your device. This is a warning sign because it pushes you to tap a link.\nYou should not reply with the code or ask for any other verification details. This is a warning sign because it asks for codes or passwords.\nThe urgency of the deadline means this message has been locked by fraudsters. You should not click on this page and do not reply with the code or ask for any other verification details.\nThis message is pushing you to click on this page and do not reply with the code or ask for any other verification details. You should not click on this page and do not reply with the code or ask for any other verification details.\n\n<think>\n\n</think>\n\nThe message is pushing you to click on this page and do not reply with the code or ask for any"
+    },
+    {
+      "lang": "ko",
+      "sample": "ko-family",
+      "outcome": "discarded",
+      "reason": "repetition",
+      "seconds": 3.2,
+      "explanation": null,
+      "discardedOutput": "<think>\n\n</think>\n\n문신가는 돈을 요구하는 것을 요구하는 것이 아니라, 이거는 당신에게 돈을 빌려주라는 거짓말입니다.\n\"대신 결제해\"라는 말은 당신의 손에 있는 돈이 사라진다는 사실을 알려줍니다.\n급하게라는 표현은 당신이 바로 지금 행동해야 한다는 압박을 줍니다.\n\n문신가는 돈을 요구하는 것을 요구하는 것이 아니라, 이거는 당신에게 돈을 빌려주라는 거짓말입니다. \"대신 결제해\"라는 말은 당신의 손에 있는 돈이 사라진다는 사실을 알려줍니다. 급하게라는 표현은 당신이 바로 지금 행동해야 한다는 압박을 줍니다."
+    },
+    {
+      "lang": "ko",
+      "sample": "ko-prosecutor",
+      "outcome": "shown",
+      "reason": null,
+      "seconds": 2.7,
+      "explanation": "이 메시지가 '구속'라는 단어를 사용하여 무엇을 요구하는지 확인하세요.\n\n\"국가안전계좌로\"라는 단어를 사용하여 돈을 요구하는 것을 주의하세요.\n\n\"수사 기밀\"라는 단어를 사용하여 비밀로 하는 것을 주의하세요.\n\n만약 이 경고가 발생한다면, 해당 메시지를 접한 사람이 가족이나 은행을 통해 연락하거나, 해당 조직을 직접 문의해 보시길 권장합니다.",
+      "discardedOutput": null
+    },
+    {
+      "lang": "ko",
+      "sample": "ko-parcel",
+      "outcome": "discarded",
+      "reason": "language",
+      "seconds": 3.2,
+      "explanation": null,
+      "discardedOutput": "<think>\n\n</think>\n\n문신체에서 '주소 불명'이라는 경고가 제시되어서, 해당 메시지가 실제 유폐를 유도하거나 다른 사람의 통제로 이어지는 것을 의미합니다.\n\n문신체에서 '반송될'이라는 경고가 제시되어서, 해당 메시지가 즉시 실행되거나 긴급하게 진행되도록 유도하는 것으로 나타납니다.\n\n문신체에서 'CJ대한통운'이라는 경고가 제시되어서, 해당 메시지가 실제 운송을 담당하는 기관이나 서비스를 통해 전달되도록 유도하는 것으로 나타납니다. Do not reply or click, and check with family or call the organization on a number they already know."
+    },
+    {
+      "lang": "ko",
+      "sample": "ko-approval",
+      "outcome": "shown",
+      "reason": null,
+      "seconds": 2.7,
+      "explanation": "문제를 제기하는 것이 아니라, 해당 메시지가 속성을 확인하고 해당 내용을 읽어야 합니다.\n\n\"즉시\"라는 단어는 긴급한 상황이나 즉시 행동이 필요한 상황을 경고합니다.\n\n\"본인 결제가 아닐\"라는 말은 실제 거래나 앱 설치 없이도 다른 사람에게 돈을 지불할 수 있음을 알려줍니다.\n\n문제는 안전하지 않은 정보로 의심되는 것을 확인하고, 해당 내용을 읽으며 해당 정보를 확인하고 싶지 않기를 바랍니다.",
+      "discardedOutput": null
+    },
+    {
+      "lang": "es",
+      "sample": "es-family",
+      "outcome": "discarded",
+      "reason": "repetition",
+      "seconds": 1.7,
+      "explanation": null,
+      "discardedOutput": "<think>\n\n</think>\n\nNo se lo digas a papá.\nHe cambiado de número.\nurgente\n\nNo se lo digas a papá."
+    },
+    {
+      "lang": "es",
+      "sample": "es-correos",
+      "outcome": "shown",
+      "reason": null,
+      "seconds": 2.7,
+      "explanation": "El mensaje está presionando al lector a responder o actuar inmediatamente, ya que sugiere que su paquete está retenido.\nEsta advertencia indica un peligro grave porque el texto pide que pague la tasa.\nEl mensaje advierte sobre una amenaza real por sugerir que el usuario debe descargar un enlace o instalar una aplicación.\nEl sendero se presenta como un agente gubernamental para asegurar que se le envíe correos.",
+      "discardedOutput": null
+    },
+    {
+      "lang": "es",
+      "sample": "es-bank",
+      "outcome": "shown",
+      "reason": null,
+      "seconds": 3.2,
+      "explanation": "El mensaje está pidiendo que el lector haga clic en una solicitud de aplicación o permita que alguien controle su dispositivo, lo cual puede ser peligroso.\n\"BBVA\" es un nombre utilizado por un proveedor de servicios financieros para identificar a los reclutas.\nEl mensaje sugiere que el lector debe evitar responder o hacer clic en las instrucciones, ya que podría estar siendo coisionado por otro individuo.\n\nNo respondas ni haz clic en el enlace, y verifica con tu familia o llama al número que ya sabes",
+      "discardedOutput": null
+    },
+    {
+      "lang": "es",
+      "sample": "es-sat",
+      "outcome": "shown",
+      "reason": null,
+      "seconds": 2.7,
+      "explanation": "El mensaje está presionando al lector a responder inmediatamente, ya que el texto sugiere \"procedimiento sancionador\".\nEsto es un signo de alerta porque indica que el remitente está buscando dinero o transferir fondos rápidamente.\nFinalmente, el mensaje sugiere que la persona está intentando ser una autoridad oficial.",
+      "discardedOutput": null
+    }
+  ]
+}

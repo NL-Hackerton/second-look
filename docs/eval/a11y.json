@@ -1,0 +1,885 @@
+{
+  "generated": "2026-12-16T15:23:05.511Z",
+  "script": "ml/fusion/a11y_audit.mjs",
+  "url": "http://localhost:4791/",
+  "chrome": "Chrome/159.0.8154.59",
+  "axe_core": "4.14.1",
+  "axe_tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "axe": [
+    {
+      "state": "check_result",
+      "lang": "en",
+      "high_contrast": false,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 30,
+      "best_practice_violations": []
+    },
+    {
+      "state": "practice_marking",
+      "lang": "en",
+      "high_contrast": false,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 24,
+      "best_practice_violations": []
+    },
+    {
+      "state": "practice_feedback",
+      "lang": "en",
+      "high_contrast": false,
+      "wcag_violations": [],
+      "wcag_needs_review": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 5,
+          "targets": [
+            ".fb-verdict > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-payment_request > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb:nth-child(2) > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-link_or_app_install > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-partial > .fb-title > .fb-icon[aria-hidden=\"true\"]"
+          ]
+        }
+      ],
+      "wcag_rules_passed": 26,
+      "best_practice_violations": []
+    },
+    {
+      "state": "share_panel",
+      "lang": "en",
+      "high_contrast": false,
+      "wcag_violations": [],
+      "wcag_needs_review": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 8,
+          "targets": [
+            ".fb-verdict > .fb-icon[aria-hidden=\"true\"]",
+            ".fb.fb-bad.t-prize_or_too_good > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb.fb-bad.t-link_or_app_install > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb.fb-bad.t-urgency > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb.fb-bad.t-payment_request > .fb-title"
+          ]
+        }
+      ],
+      "wcag_rules_passed": 28,
+      "best_practice_violations": []
+    },
+    {
+      "state": "share_receive",
+      "lang": "en",
+      "high_contrast": false,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 24,
+      "best_practice_violations": []
+    },
+    {
+      "state": "about",
+      "lang": "en",
+      "high_contrast": false,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 25,
+      "best_practice_violations": []
+    },
+    {
+      "state": "check_result",
+      "lang": "en",
+      "high_contrast": true,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 30,
+      "best_practice_violations": []
+    },
+    {
+      "state": "practice_marking",
+      "lang": "en",
+      "high_contrast": true,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 24,
+      "best_practice_violations": []
+    },
+    {
+      "state": "practice_feedback",
+      "lang": "en",
+      "high_contrast": true,
+      "wcag_violations": [],
+      "wcag_needs_review": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".fb-verdict > .fb-icon[aria-hidden=\"true\"]",
+            ".fb.fb-bad.t-prize_or_too_good > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb.fb-bad.t-link_or_app_install > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb.fb-bad.t-urgency > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb.fb-bad.t-payment_request > .fb-title > .fb-icon[aria-hidden=\"true\"]"
+          ]
+        }
+      ],
+      "wcag_rules_passed": 26,
+      "best_practice_violations": []
+    },
+    {
+      "state": "share_panel",
+      "lang": "en",
+      "high_contrast": true,
+      "wcag_violations": [
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "targets": [
+            ".fb-bad.fb.t-link_or_app_install > details > summary"
+          ]
+        }
+      ],
+      "wcag_needs_review": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 5,
+          "targets": [
+            ".fb-verdict > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb:nth-child(1) > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-link_or_app_install > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-link_or_app_install > details > summary",
+            ".fb-partial > .fb-title > .fb-icon[aria-hidden=\"true\"]"
+          ]
+        }
+      ],
+      "wcag_rules_passed": 28,
+      "best_practice_violations": []
+    },
+    {
+      "state": "share_receive",
+      "lang": "en",
+      "high_contrast": true,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 24,
+      "best_practice_violations": []
+    },
+    {
+      "state": "about",
+      "lang": "en",
+      "high_contrast": true,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 25,
+      "best_practice_violations": []
+    },
+    {
+      "state": "check_result",
+      "lang": "ko",
+      "high_contrast": false,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 30,
+      "best_practice_violations": []
+    },
+    {
+      "state": "practice_marking",
+      "lang": "ko",
+      "high_contrast": false,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 24,
+      "best_practice_violations": []
+    },
+    {
+      "state": "practice_feedback",
+      "lang": "ko",
+      "high_contrast": false,
+      "wcag_violations": [],
+      "wcag_needs_review": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 4,
+          "targets": [
+            ".fb-verdict > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-urgency > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-link_or_app_install > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-partial > .fb-title > .fb-icon[aria-hidden=\"true\"]"
+          ]
+        }
+      ],
+      "wcag_rules_passed": 26,
+      "best_practice_violations": []
+    },
+    {
+      "state": "share_panel",
+      "lang": "ko",
+      "high_contrast": false,
+      "wcag_violations": [],
+      "wcag_needs_review": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 7,
+          "targets": [
+            ".fb-verdict > .fb-icon[aria-hidden=\"true\"]",
+            ".fb.fb-bad.t-authority_impersonation > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb.fb-bad.t-urgency > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb.fb-bad.t-link_or_app_install > .fb-title",
+            ".fb.fb-bad.t-link_or_app_install > .fb-title > .fb-icon[aria-hidden=\"true\"]"
+          ]
+        }
+      ],
+      "wcag_rules_passed": 28,
+      "best_practice_violations": []
+    },
+    {
+      "state": "share_receive",
+      "lang": "ko",
+      "high_contrast": false,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 24,
+      "best_practice_violations": []
+    },
+    {
+      "state": "about",
+      "lang": "ko",
+      "high_contrast": false,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 25,
+      "best_practice_violations": []
+    },
+    {
+      "state": "check_result",
+      "lang": "ko",
+      "high_contrast": true,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 30,
+      "best_practice_violations": []
+    },
+    {
+      "state": "practice_marking",
+      "lang": "ko",
+      "high_contrast": true,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 24,
+      "best_practice_violations": []
+    },
+    {
+      "state": "practice_feedback",
+      "lang": "ko",
+      "high_contrast": true,
+      "wcag_violations": [],
+      "wcag_needs_review": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".fb-verdict > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-prize_or_too_good > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-payment_request > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-link_or_app_install > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-secrecy_isolation > .fb-title > .fb-icon[aria-hidden=\"true\"]"
+          ]
+        }
+      ],
+      "wcag_rules_passed": 26,
+      "best_practice_violations": []
+    },
+    {
+      "state": "share_panel",
+      "lang": "ko",
+      "high_contrast": true,
+      "wcag_violations": [
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "help": "All touch targets must be 24px large, or leave sufficient space",
+          "nodes": 1,
+          "targets": [
+            ".fb-bad.fb.t-link_or_app_install > details > summary"
+          ]
+        }
+      ],
+      "wcag_needs_review": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 6,
+          "targets": [
+            ".fb-verdict > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-prize_or_too_good > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-urgency > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-link_or_app_install > .fb-title > .fb-icon[aria-hidden=\"true\"]",
+            ".fb-bad.fb.t-link_or_app_install > details > summary"
+          ]
+        }
+      ],
+      "wcag_rules_passed": 28,
+      "best_practice_violations": []
+    },
+    {
+      "state": "share_receive",
+      "lang": "ko",
+      "high_contrast": true,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 24,
+      "best_practice_violations": []
+    },
+    {
+      "state": "about",
+      "lang": "ko",
+      "high_contrast": true,
+      "wcag_violations": [],
+      "wcag_needs_review": [],
+      "wcag_rules_passed": 25,
+      "best_practice_violations": []
+    }
+  ],
+  "keyboard_flow": {
+    "steps": [
+      {
+        "step": "open samples",
+        "tabs": 12,
+        "key": "Enter"
+      },
+      {
+        "step": "choose sample, result shown",
+        "tabs": 1,
+        "key": "Enter"
+      },
+      {
+        "step": "\"Practice this\" opens the drill",
+        "tabs": 16,
+        "key": "Enter",
+        "focus_after": {
+          "element": "h1",
+          "name": "Practice: spot the tricks",
+          "visible_focus": false,
+          "outline": "3px none",
+          "in_viewport": true
+        }
+      },
+      {
+        "step": "mark a word",
+        "tabs": 1,
+        "key": "Space",
+        "focus_after": {
+          "element": "button.btn.btn-chip.t-urgency",
+          "name": "UrgencyA deadline or threat that pushes ",
+          "visible_focus": true,
+          "outline": "3px solid",
+          "in_viewport": true
+        }
+      },
+      {
+        "step": "label it with a tactic",
+        "tabs": 1,
+        "key": "Enter"
+      },
+      {
+        "step": "submit, feedback shown",
+        "tabs": 25,
+        "key": "Enter",
+        "focus_after": {
+          "element": "h2",
+          "name": "How you did",
+          "visible_focus": false,
+          "outline": "3px none",
+          "in_viewport": true
+        }
+      }
+    ],
+    "focus_order_check": [
+      {
+        "element": "a.skip-link",
+        "name": "Skip to main content",
+        "visible_focus": true,
+        "outline": "3px solid",
+        "in_viewport": true
+      },
+      {
+        "element": "button.btn.btn-toggle",
+        "name": "EN (English)",
+        "visible_focus": true,
+        "outline": "3px solid",
+        "in_viewport": true
+      },
+      {
+        "element": "button.btn.btn-toggle",
+        "name": "한국어",
+        "visible_focus": true,
+        "outline": "3px solid",
+        "in_viewport": true
+      },
+      {
+        "element": "button.btn.btn-toggle",
+        "name": "ES (Español)",
+        "visible_focus": true,
+        "outline": "3px solid",
+        "in_viewport": true
+      },
+      {
+        "element": "button.btn.btn-secondary.settings-button",
+        "name": "⚙ Settings",
+        "visible_focus": true,
+        "outline": "3px solid",
+        "in_viewport": true
+      },
+      {
+        "element": "a.tab",
+        "name": "Check",
+        "visible_focus": true,
+        "outline": "3px solid",
+        "in_viewport": true
+      },
+      {
+        "element": "a.tab",
+        "name": "Practice",
+        "visible_focus": true,
+        "outline": "3px solid",
+        "in_viewport": true
+      },
+      {
+        "element": "a.tab",
+        "name": "About",
+        "visible_focus": true,
+        "outline": "3px solid",
+        "in_viewport": true
+      },
+      {
+        "element": "textarea",
+        "name": "",
+        "visible_focus": true,
+        "outline": "3px solid",
+        "in_viewport": true
+      },
+      {
+        "element": "button.btn.btn-secondary",
+        "name": "Upload a screenshot",
+        "visible_focus": true,
+        "outline": "3px solid",
+        "in_viewport": true
+      },
+      {
+        "element": "button.btn.btn-primary",
+        "name": "Check this message",
+        "visible_focus": true,
+        "outline": "3px solid",
+        "in_viewport": true
+      },
+      {
+        "element": "button.btn.btn-secondary",
+        "name": "Try a sample",
+        "visible_focus": true,
+        "outline": "3px solid",
+        "in_viewport": true
+      },
+      null,
+      {
+        "element": "a.skip-link",
+        "name": "Skip to main content",
+        "visible_focus": true,
+        "outline": "3px solid",
+        "in_viewport": true
+      }
+    ],
+    "passed": true
+  },
+  "reflow": [
+    {
+      "condition": "200% zoom (640 px), normal text",
+      "lang": "en",
+      "state": "check_result",
+      "viewport_width": 640,
+      "scroll_width": 640,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "200% zoom (640 px), normal text",
+      "lang": "en",
+      "state": "practice_marking",
+      "viewport_width": 640,
+      "scroll_width": 640,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "200% zoom (640 px), normal text",
+      "lang": "en",
+      "state": "practice_feedback",
+      "viewport_width": 640,
+      "scroll_width": 640,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "200% zoom (640 px), normal text",
+      "lang": "en",
+      "state": "share_panel",
+      "viewport_width": 640,
+      "scroll_width": 640,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "200% zoom (640 px), normal text",
+      "lang": "en",
+      "state": "share_receive",
+      "viewport_width": 640,
+      "scroll_width": 640,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "200% zoom (640 px), normal text",
+      "lang": "en",
+      "state": "about",
+      "viewport_width": 640,
+      "scroll_width": 640,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "200% zoom (640 px), normal text",
+      "lang": "ko",
+      "state": "check_result",
+      "viewport_width": 640,
+      "scroll_width": 640,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "200% zoom (640 px), normal text",
+      "lang": "ko",
+      "state": "practice_marking",
+      "viewport_width": 640,
+      "scroll_width": 640,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "200% zoom (640 px), normal text",
+      "lang": "ko",
+      "state": "practice_feedback",
+      "viewport_width": 640,
+      "scroll_width": 640,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "200% zoom (640 px), normal text",
+      "lang": "ko",
+      "state": "share_panel",
+      "viewport_width": 640,
+      "scroll_width": 640,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "200% zoom (640 px), normal text",
+      "lang": "ko",
+      "state": "share_receive",
+      "viewport_width": 640,
+      "scroll_width": 640,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "200% zoom (640 px), normal text",
+      "lang": "ko",
+      "state": "about",
+      "viewport_width": 640,
+      "scroll_width": 640,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "400% zoom (320 px), normal text",
+      "lang": "en",
+      "state": "check_result",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "400% zoom (320 px), normal text",
+      "lang": "en",
+      "state": "practice_marking",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "400% zoom (320 px), normal text",
+      "lang": "en",
+      "state": "practice_feedback",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "400% zoom (320 px), normal text",
+      "lang": "en",
+      "state": "share_panel",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "400% zoom (320 px), normal text",
+      "lang": "en",
+      "state": "share_receive",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "400% zoom (320 px), normal text",
+      "lang": "en",
+      "state": "about",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "400% zoom (320 px), normal text",
+      "lang": "ko",
+      "state": "check_result",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "400% zoom (320 px), normal text",
+      "lang": "ko",
+      "state": "practice_marking",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "400% zoom (320 px), normal text",
+      "lang": "ko",
+      "state": "practice_feedback",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "400% zoom (320 px), normal text",
+      "lang": "ko",
+      "state": "share_panel",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "400% zoom (320 px), normal text",
+      "lang": "ko",
+      "state": "share_receive",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "400% zoom (320 px), normal text",
+      "lang": "ko",
+      "state": "about",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "320 px, largest text setting",
+      "lang": "en",
+      "state": "check_result",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "320 px, largest text setting",
+      "lang": "en",
+      "state": "practice_marking",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "320 px, largest text setting",
+      "lang": "en",
+      "state": "practice_feedback",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "320 px, largest text setting",
+      "lang": "en",
+      "state": "share_panel",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "320 px, largest text setting",
+      "lang": "en",
+      "state": "share_receive",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "320 px, largest text setting",
+      "lang": "en",
+      "state": "about",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "320 px, largest text setting",
+      "lang": "ko",
+      "state": "check_result",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "320 px, largest text setting",
+      "lang": "ko",
+      "state": "practice_marking",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "320 px, largest text setting",
+      "lang": "ko",
+      "state": "practice_feedback",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "320 px, largest text setting",
+      "lang": "ko",
+      "state": "share_panel",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "320 px, largest text setting",
+      "lang": "ko",
+      "state": "share_receive",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    },
+    {
+      "condition": "320 px, largest text setting",
+      "lang": "ko",
+      "state": "about",
+      "viewport_width": 320,
+      "scroll_width": 320,
+      "horizontal_scroll": false,
+      "clipped": []
+    }
+  ],
+  "reduced_motion": [
+    {
+      "state": "check_result",
+      "animated_elements": 0,
+      "examples": []
+    },
+    {
+      "state": "practice_marking",
+      "animated_elements": 0,
+      "examples": []
+    },
+    {
+      "state": "practice_feedback",
+      "animated_elements": 0,
+      "examples": []
+    },
+    {
+      "state": "share_panel",
+      "animated_elements": 0,
+      "examples": []
+    },
+    {
+      "state": "share_receive",
+      "animated_elements": 0,
+      "examples": []
+    },
+    {
+      "state": "about",
+      "animated_elements": 0,
+      "examples": []
+    }
+  ],
+  "summary": {
+    "axe_runs": 24,
+    "axe_runs_with_errors": 0,
+    "wcag_violations_total": 2,
+    "best_practice_violations_total": 0,
+    "needs_review_rules": [
+      "color-contrast"
+    ],
+    "keyboard_flow_passed": true,
+    "focus_indicator_on_all_checked_stops": true,
+    "reflow_runs_with_horizontal_scroll": 0,
+    "reflow_runs": 36,
+    "reduced_motion_animated_elements": 0
+  }
+}

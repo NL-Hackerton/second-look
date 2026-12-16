@@ -1,0 +1,508 @@
+{
+  "generated": "2026-12-16",
+  "inputs": {
+    "corpus": "ml/spans/corpus.jsonl",
+    "annot_A": "ml/spans/annot_A.jsonl",
+    "annot_B": "ml/spans/annot_B.jsonl"
+  },
+  "corpus": {
+    "messages": 240,
+    "counts": {
+      "en": {
+        "scam": 60,
+        "legit": 20
+      },
+      "ko": {
+        "scam": 60,
+        "legit": 20
+      },
+      "es": {
+        "scam": 60,
+        "legit": 20
+      }
+    }
+  },
+  "annotations": {
+    "A": {
+      "messages": 240,
+      "spans": 372
+    },
+    "B": {
+      "messages": 240,
+      "spans": 572
+    },
+    "shared_messages": 240,
+    "problems": []
+  },
+  "agreement": {
+    "messages": 240,
+    "per_tactic": {
+      "urgency": {
+        "spans_a": 82,
+        "spans_b": 126,
+        "matched": 79,
+        "precision_a_vs_b": 0.9634146341463414,
+        "recall_a_vs_b": 0.626984126984127,
+        "span_f1": 0.7596153846153846,
+        "kappa": 0.8110236220472441
+      },
+      "authority_impersonation": {
+        "spans_a": 58,
+        "spans_b": 79,
+        "matched": 56,
+        "precision_a_vs_b": 0.9655172413793104,
+        "recall_a_vs_b": 0.7088607594936709,
+        "span_f1": 0.8175182481751825,
+        "kappa": 0.7921718046414963
+      },
+      "payment_request": {
+        "spans_a": 1,
+        "spans_b": 1,
+        "matched": 0,
+        "precision_a_vs_b": 0,
+        "recall_a_vs_b": 0,
+        "span_f1": 0,
+        "kappa": -0.004184100418397279
+      },
+      "secrecy_isolation": {
+        "spans_a": 0,
+        "spans_b": 0,
+        "matched": 0,
+        "precision_a_vs_b": null,
+        "recall_a_vs_b": null,
+        "span_f1": null,
+        "kappa": null
+      },
+      "link_or_app_install": {
+        "spans_a": 79,
+        "spans_b": 134,
+        "matched": 79,
+        "precision_a_vs_b": 1,
+        "recall_a_vs_b": 0.5895522388059702,
+        "span_f1": 0.7417840375586855,
+        "kappa": 0.863595028796605
+      },
+      "credential_request": {
+        "spans_a": 13,
+        "spans_b": 23,
+        "matched": 12,
+        "precision_a_vs_b": 0.9230769230769231,
+        "recall_a_vs_b": 0.5217391304347826,
+        "span_f1": 0.6666666666666666,
+        "kappa": 0.6627491057741446
+      },
+      "prize_or_too_good": {
+        "spans_a": 133,
+        "spans_b": 188,
+        "matched": 120,
+        "precision_a_vs_b": 0.9022556390977443,
+        "recall_a_vs_b": 0.6382978723404256,
+        "span_f1": 0.7476635514018691,
+        "kappa": 0.9166955918084
+      },
+      "emotional_hook": {
+        "spans_a": 6,
+        "spans_b": 21,
+        "matched": 6,
+        "precision_a_vs_b": 1,
+        "recall_a_vs_b": 0.2857142857142857,
+        "span_f1": 0.4444444444444444,
+        "kappa": 0.5854922279792748
+      }
+    },
+    "overall": {
+      "spans_a": 372,
+      "spans_b": 572,
+      "matched": 352,
+      "precision_a_vs_b": 0.946236559139785,
+      "recall_a_vs_b": 0.6153846153846154,
+      "span_f1": 0.7457627118644068,
+      "kappa_pooled": 0.8588428395568322,
+      "kappa_mean_defined": 0.6610776115183954
+    }
+  },
+  "engine_spans": {
+    "messages": 240,
+    "consensus_spans": 352,
+    "per_tactic": {
+      "urgency": {
+        "tp": 46,
+        "fp": 15,
+        "fn": 33,
+        "precision": 0.7540983606557377,
+        "recall": 0.5822784810126582,
+        "f1": 0.6571428571428571
+      },
+      "authority_impersonation": {
+        "tp": 34,
+        "fp": 38,
+        "fn": 22,
+        "precision": 0.4722222222222222,
+        "recall": 0.6071428571428571,
+        "f1": 0.53125
+      },
+      "payment_request": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0,
+        "recall": null,
+        "f1": 0
+      },
+      "secrecy_isolation": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "link_or_app_install": {
+        "tp": 74,
+        "fp": 45,
+        "fn": 5,
+        "precision": 0.6218487394957983,
+        "recall": 0.9367088607594937,
+        "f1": 0.7474747474747475
+      },
+      "credential_request": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 10,
+        "precision": 0.5,
+        "recall": 0.16666666666666666,
+        "f1": 0.25
+      },
+      "prize_or_too_good": {
+        "tp": 81,
+        "fp": 119,
+        "fn": 39,
+        "precision": 0.405,
+        "recall": 0.675,
+        "f1": 0.50625
+      },
+      "emotional_hook": {
+        "tp": 1,
+        "fp": 8,
+        "fn": 5,
+        "precision": 0.1111111111111111,
+        "recall": 0.16666666666666666,
+        "f1": 0.13333333333333333
+      }
+    },
+    "per_lang": {
+      "en": {
+        "tp": 72,
+        "fp": 74,
+        "fn": 18,
+        "precision": 0.4931506849315068,
+        "recall": 0.8,
+        "f1": 0.6101694915254238
+      },
+      "ko": {
+        "tp": 109,
+        "fp": 92,
+        "fn": 60,
+        "precision": 0.5422885572139303,
+        "recall": 0.6449704142011834,
+        "f1": 0.5891891891891892
+      },
+      "es": {
+        "tp": 57,
+        "fp": 62,
+        "fn": 36,
+        "precision": 0.4789915966386555,
+        "recall": 0.6129032258064516,
+        "f1": 0.5377358490566038
+      }
+    },
+    "per_lang_tactic": {
+      "en": {
+        "urgency": {
+          "tp": 20,
+          "fp": 6,
+          "fn": 6,
+          "precision": 0.7692307692307693,
+          "recall": 0.7692307692307693,
+          "f1": 0.7692307692307693
+        },
+        "authority_impersonation": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "payment_request": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "secrecy_isolation": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "link_or_app_install": {
+          "tp": 4,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.36363636363636365,
+          "recall": 1,
+          "f1": 0.5333333333333333
+        },
+        "credential_request": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "prize_or_too_good": {
+          "tp": 48,
+          "fp": 60,
+          "fn": 11,
+          "precision": 0.4444444444444444,
+          "recall": 0.8135593220338984,
+          "f1": 0.5748502994011976
+        },
+        "emotional_hook": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "ko": {
+        "urgency": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 16,
+          "precision": 0.5,
+          "recall": 0.2727272727272727,
+          "f1": 0.35294117647058826
+        },
+        "authority_impersonation": {
+          "tp": 34,
+          "fp": 37,
+          "fn": 18,
+          "precision": 0.4788732394366197,
+          "recall": 0.6538461538461539,
+          "f1": 0.5528455284552846
+        },
+        "payment_request": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0,
+          "recall": null,
+          "f1": 0
+        },
+        "secrecy_isolation": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "link_or_app_install": {
+          "tp": 64,
+          "fp": 31,
+          "fn": 5,
+          "precision": 0.6736842105263158,
+          "recall": 0.927536231884058,
+          "f1": 0.7804878048780488
+        },
+        "credential_request": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 10,
+          "precision": 0.5,
+          "recall": 0.16666666666666666,
+          "f1": 0.25
+        },
+        "prize_or_too_good": {
+          "tp": 2,
+          "fp": 10,
+          "fn": 6,
+          "precision": 0.16666666666666666,
+          "recall": 0.25,
+          "f1": 0.2
+        },
+        "emotional_hook": {
+          "tp": 1,
+          "fp": 5,
+          "fn": 5,
+          "precision": 0.16666666666666666,
+          "recall": 0.16666666666666666,
+          "f1": 0.16666666666666666
+        }
+      },
+      "es": {
+        "urgency": {
+          "tp": 20,
+          "fp": 3,
+          "fn": 11,
+          "precision": 0.8695652173913043,
+          "recall": 0.6451612903225806,
+          "f1": 0.7407407407407407
+        },
+        "authority_impersonation": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        },
+        "payment_request": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "secrecy_isolation": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "link_or_app_install": {
+          "tp": 6,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.46153846153846156,
+          "recall": 1,
+          "f1": 0.631578947368421
+        },
+        "credential_request": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "prize_or_too_good": {
+          "tp": 31,
+          "fp": 49,
+          "fn": 22,
+          "precision": 0.3875,
+          "recall": 0.5849056603773585,
+          "f1": 0.46616541353383456
+        },
+        "emotional_hook": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0,
+          "recall": null,
+          "f1": 0
+        }
+      }
+    },
+    "overall": {
+      "tp": 238,
+      "fp": 228,
+      "fn": 114,
+      "precision": 0.5107296137339056,
+      "recall": 0.6761363636363636,
+      "f1": 0.5819070904645477
+    }
+  },
+  "detection": {
+    "en": {
+      "scam": 60,
+      "legit": 20,
+      "tp": 55,
+      "fp": 0,
+      "fn": 5,
+      "tn": 20,
+      "precision": 1,
+      "recall": 0.9166666666666666,
+      "recall_ci95": [
+        0.8193083153188752,
+        0.9638800759495141
+      ],
+      "fpr": 0,
+      "fpr_ci95": [
+        0,
+        0.16113012549493322
+      ]
+    },
+    "ko": {
+      "scam": 60,
+      "legit": 20,
+      "tp": 49,
+      "fp": 5,
+      "fn": 11,
+      "tn": 15,
+      "precision": 0.9074074074074074,
+      "recall": 0.8166666666666667,
+      "recall_ci95": [
+        0.7008000677353371,
+        0.8944231096286387
+      ],
+      "fpr": 0.25,
+      "fpr_ci95": [
+        0.11186005278940309,
+        0.4687050099580636
+      ]
+    },
+    "es": {
+      "scam": 60,
+      "legit": 20,
+      "tp": 42,
+      "fp": 0,
+      "fn": 18,
+      "tn": 20,
+      "precision": 1,
+      "recall": 0.7,
+      "recall_ci95": [
+        0.5749105303360957,
+        0.801019897472731
+      ],
+      "fpr": 0,
+      "fpr_ci95": [
+        0,
+        0.16113012549493322
+      ]
+    },
+    "all": {
+      "scam": 180,
+      "legit": 60,
+      "tp": 146,
+      "fp": 5,
+      "fn": 34,
+      "tn": 55,
+      "precision": 0.9668874172185431,
+      "recall": 0.8111111111111111,
+      "recall_ci95": [
+        0.7476559023231929,
+        0.8615642089029932
+      ],
+      "fpr": 0.08333333333333333,
+      "fpr_ci95": [
+        0.03611992405048589,
+        0.18069168468112481
+      ]
+    }
+  },
+  "engine_revision": "9b91290 (lexicons identical at 4e20bf8)",
+  "script": "ml/spans/score.mjs run against the engine exported from git revision 9b91290"
+}
