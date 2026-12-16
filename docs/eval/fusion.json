@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-16T16:39:26.768Z",
+  "generated": "2026-12-16T17:13:03.704Z",
   "script": "ml/fusion/eval_fused.mjs",
   "engine": {
-    "revision": "4e20bf8",
-    "last_engine_commit": "4e20bf8 Language-aware fusion chosen on ml/dev: classifier alone raises risk only at P >= 0.89 in en/es, never in ko; never lowers the rule score",
-    "files_sha256": "8c935ec6dd9a5d89b123771eaadc8f55a2728a6250ed603878c7f46274f0cef3",
+    "revision": "02db79d",
+    "last_engine_commit": "02db79d Korean rules v4: fewer false alarms on genuine ads and notices, tuned on an enlarged Korean dev set",
+    "files_sha256": "64cb51d18264bd56241f8fdbe2e89b76f972ba31ad8f1b0f729583f5567d5fd0",
     "fusion_source": "export const RISK_THRESHOLDS = { medium: 0.3, high: 0.6 } as const;\nexport const MODEL_ALONE_THRESHOLD: Record<Lang, number> = { en: 0.89, es: 0.89, ko: Number.POSITIVE_INFINITY };\nexport const RULE_SUPPORT = 0.2;\nexport function fuseRisk(ruleScore: number, modelScore: number | null, lang: Lang): { score: number; risk: RiskLevel } {\n  if (modelScore === null) return { score: ruleScore, risk: riskLevel(ruleScore) };\n  const counts = ruleScore >= RULE_SUPPORT || modelScore >= MODEL_ALONE_THRESHOLD[lang];\n  const blended = 0.6 * Math.max(ruleScore, modelScore) + 0.4 * Math.min(ruleScore, modelScore);\n  const score = counts ? Math.max(blended, ruleScore) : ruleScore;\n  return { score, risk: riskLevel(score) };\n}"
   },
   "classifier": {
@@ -107,24 +107,24 @@
           "rules": {
             "scam": 60,
             "legit": 20,
-            "tp": 49,
-            "fp": 5,
-            "fn": 11,
-            "tn": 15,
-            "precision": 0.9074,
+            "tp": 50,
+            "fp": 3,
+            "fn": 10,
+            "tn": 17,
+            "precision": 0.9434,
             "precision_ci95": [
-              0.8009,
-              0.9598
+              0.8463,
+              0.9806
             ],
-            "recall": 0.8167,
+            "recall": 0.8333,
             "recall_ci95": [
-              0.7008,
-              0.8944
+              0.7197,
+              0.9069
             ],
-            "fpr": 0.25,
+            "fpr": 0.15,
             "fpr_ci95": [
-              0.1119,
-              0.4687
+              0.0524,
+              0.3604
             ]
           },
           "classifier": {
@@ -153,24 +153,24 @@
           "fused": {
             "scam": 60,
             "legit": 20,
-            "tp": 50,
-            "fp": 5,
-            "fn": 10,
-            "tn": 15,
-            "precision": 0.9091,
+            "tp": 51,
+            "fp": 3,
+            "fn": 9,
+            "tn": 17,
+            "precision": 0.9444,
             "precision_ci95": [
-              0.8042,
-              0.9605
+              0.8489,
+              0.9809
             ],
-            "recall": 0.8333,
+            "recall": 0.85,
             "recall_ci95": [
-              0.7197,
-              0.9069
+              0.7389,
+              0.919
             ],
-            "fpr": 0.25,
+            "fpr": 0.15,
             "fpr_ci95": [
-              0.1119,
-              0.4687
+              0.0524,
+              0.3604
             ]
           },
           "fusion_vs_rules": {
@@ -261,24 +261,24 @@
           "rules": {
             "scam": 180,
             "legit": 60,
-            "tp": 146,
-            "fp": 5,
-            "fn": 34,
-            "tn": 55,
-            "precision": 0.9669,
+            "tp": 147,
+            "fp": 3,
+            "fn": 33,
+            "tn": 57,
+            "precision": 0.98,
             "precision_ci95": [
-              0.9248,
-              0.9858
+              0.9429,
+              0.9932
             ],
-            "recall": 0.8111,
+            "recall": 0.8167,
             "recall_ci95": [
-              0.7477,
-              0.8616
+              0.7537,
+              0.8664
             ],
-            "fpr": 0.0833,
+            "fpr": 0.05,
             "fpr_ci95": [
-              0.0361,
-              0.1807
+              0.0171,
+              0.137
             ]
           },
           "classifier": {
@@ -307,24 +307,24 @@
           "fused": {
             "scam": 180,
             "legit": 60,
-            "tp": 170,
-            "fp": 7,
-            "fn": 10,
-            "tn": 53,
-            "precision": 0.9605,
+            "tp": 171,
+            "fp": 5,
+            "fn": 9,
+            "tn": 55,
+            "precision": 0.9716,
             "precision_ci95": [
-              0.9206,
-              0.9807
+              0.9352,
+              0.9878
             ],
-            "recall": 0.9444,
+            "recall": 0.95,
             "recall_ci95": [
-              0.9008,
-              0.9695
+              0.9077,
+              0.9735
             ],
-            "fpr": 0.1167,
+            "fpr": 0.0833,
             "fpr_ci95": [
-              0.0577,
-              0.2218
+              0.0361,
+              0.1807
             ]
           },
           "fusion_vs_rules": {
@@ -345,19 +345,19 @@
           "rules": {
             "scam": 40,
             "legit": 40,
-            "tp": 2,
+            "tp": 3,
             "fp": 0,
-            "fn": 38,
+            "fn": 37,
             "tn": 40,
             "precision": 1,
             "precision_ci95": [
-              0.3424,
+              0.4385,
               1
             ],
-            "recall": 0.05,
+            "recall": 0.075,
             "recall_ci95": [
-              0.0138,
-              0.165
+              0.0258,
+              0.1986
             ],
             "fpr": 0,
             "fpr_ci95": [
@@ -412,7 +412,7 @@
             ]
           },
           "fusion_vs_rules": {
-            "scam_gained": 37,
+            "scam_gained": 36,
             "scam_lost": 0,
             "legit_newly_flagged": 0,
             "legit_cleared": 0
@@ -422,24 +422,24 @@
           "rules": {
             "scam": 40,
             "legit": 40,
-            "tp": 29,
-            "fp": 8,
-            "fn": 11,
-            "tn": 32,
-            "precision": 0.7838,
+            "tp": 27,
+            "fp": 7,
+            "fn": 13,
+            "tn": 33,
+            "precision": 0.7941,
             "precision_ci95": [
-              0.628,
-              0.8861
+              0.632,
+              0.8965
             ],
-            "recall": 0.725,
+            "recall": 0.675,
             "recall_ci95": [
-              0.5717,
-              0.8389
+              0.5202,
+              0.7992
             ],
-            "fpr": 0.2,
+            "fpr": 0.175,
             "fpr_ci95": [
-              0.105,
-              0.3476
+              0.0875,
+              0.3195
             ]
           },
           "classifier": {
@@ -469,27 +469,27 @@
             "scam": 40,
             "legit": 40,
             "tp": 31,
-            "fp": 9,
+            "fp": 8,
             "fn": 9,
-            "tn": 31,
-            "precision": 0.775,
+            "tn": 32,
+            "precision": 0.7949,
             "precision_ci95": [
-              0.625,
-              0.8768
+              0.6447,
+              0.8922
             ],
             "recall": 0.775,
             "recall_ci95": [
               0.625,
               0.8768
             ],
-            "fpr": 0.225,
+            "fpr": 0.2,
             "fpr_ci95": [
-              0.1232,
-              0.375
+              0.105,
+              0.3476
             ]
           },
           "fusion_vs_rules": {
-            "scam_gained": 2,
+            "scam_gained": 4,
             "scam_lost": 0,
             "legit_newly_flagged": 1,
             "legit_cleared": 0
@@ -576,24 +576,24 @@
           "rules": {
             "scam": 120,
             "legit": 120,
-            "tp": 56,
-            "fp": 9,
-            "fn": 64,
-            "tn": 111,
-            "precision": 0.8615,
+            "tp": 55,
+            "fp": 8,
+            "fn": 65,
+            "tn": 112,
+            "precision": 0.873,
             "precision_ci95": [
-              0.7573,
-              0.9254
+              0.7689,
+              0.9342
             ],
-            "recall": 0.4667,
+            "recall": 0.4583,
             "recall_ci95": [
-              0.3798,
-              0.5556
+              0.3719,
+              0.5474
             ],
-            "fpr": 0.075,
+            "fpr": 0.0667,
             "fpr_ci95": [
-              0.04,
-              0.1364
+              0.0342,
+              0.1261
             ]
           },
           "classifier": {
@@ -623,27 +623,27 @@
             "scam": 120,
             "legit": 120,
             "tp": 105,
-            "fp": 10,
+            "fp": 9,
             "fn": 15,
-            "tn": 110,
-            "precision": 0.913,
+            "tn": 111,
+            "precision": 0.9211,
             "precision_ci95": [
-              0.8473,
-              0.9521
+              0.8567,
+              0.9579
             ],
             "recall": 0.875,
             "recall_ci95": [
               0.804,
               0.9228
             ],
-            "fpr": 0.0833,
+            "fpr": 0.075,
             "fpr_ci95": [
-              0.0459,
-              0.1466
+              0.04,
+              0.1364
             ]
           },
           "fusion_vs_rules": {
-            "scam_gained": 49,
+            "scam_gained": 50,
             "scam_lost": 0,
             "legit_newly_flagged": 1,
             "legit_cleared": 0
