@@ -1,0 +1,57 @@
+{
+  "seed": 20261216,
+  "max_chars": 400,
+  "counts": {
+    "en": {
+      "scam": 60,
+      "legit": 20
+    },
+    "ko": {
+      "scam": 60,
+      "legit": 20
+    },
+    "es": {
+      "scam": 60,
+      "legit": 20
+    }
+  },
+  "total": 240,
+  "truncated": 8,
+  "masked": {
+    "[ACCOUNT_NO]": 1,
+    "[ID_NO]": 0,
+    "[NAME]": 3,
+    "[TEL_NO]": 7
+  },
+  "batches": {
+    "batches/en_01.json": 40,
+    "batches/en_02.json": 40,
+    "batches/ko_01.json": 40,
+    "batches/ko_02.json": 40,
+    "batches/es_01.json": 40,
+    "batches/es_02.json": 40
+  },
+  "sources": {
+    "uci": {
+      "name": "UCI SMS Spam Collection (Almeida & Hidalgo 2011), doi:10.24432/C5CC84",
+      "url": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+      "sha256": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3",
+      "license": "CC BY 4.0",
+      "redistributable": true
+    },
+    "kor": {
+      "name": "jmjmjm3/kor-smishing-message (Hugging Face, rev 895a168)",
+      "url": "https://huggingface.co/datasets/jmjmjm3/kor-smishing-message/resolve/895a168a3b57fef86dae0fd3140e76873afd1946/smishing.csv",
+      "sha256": "e33c76044be3b9a0b177b5d0d2d3886e1d376057dc676da2cc457b0d7aa77a5f",
+      "license": "CC BY-NC-SA 4.0",
+      "redistributable": false
+    },
+    "mls": {
+      "name": "dbarbedillo/SMS_Spam_Multilingual_Collection_Dataset (Hugging Face, rev 4b5332a), column text_es: UCI SMS Spam Collection machine-translated with M2M100_418M",
+      "url": "https://huggingface.co/datasets/dbarbedillo/SMS_Spam_Multilingual_Collection_Dataset/resolve/4b5332a8771b3f6388f8ecc51c2b8ade4be31c73/data-augmented.csv",
+      "sha256": "f90ca26ca52ca65acdb71c1d73bf1d1c3806bb12f9489ae3f0b6e4e64a76920f",
+      "license": "GPL (dataset card)",
+      "redistributable": false
+    }
+  }
+}

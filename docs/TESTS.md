@@ -1,6 +1,6 @@
 # Second Look: unit tests
 
-The app's source code is kept private during judging. This page lists every unit test by name so the scope of the test suite can be checked without the source. It was generated from the Vitest JSON report (`npx vitest run --reporter=json` in `app/`), run on 2026-12-17 at engine revision `02db79d`.
+The app's source code is in `source/app/` of the public repository. This page lists every unit test by name so the scope of the test suite can be read at a glance. It was generated from the Vitest JSON report (`npx vitest run --reporter=json` in `app/`), run on 2026-12-17 at engine revision `02db79d`.
 
 **Result: 288 of 288 tests passed in 16 files** (0 failed, 0 skipped).
 

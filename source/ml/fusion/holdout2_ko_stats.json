@@ -1,0 +1,32 @@
+{
+  "seed": 20261220,
+  "per_class": 40,
+  "built_after_engine": "02db79d (Korean rules v4)",
+  "counts": {
+    "ko": {
+      "scam": 40,
+      "legit": 40
+    }
+  },
+  "candidate_pool": {
+    "scam": 996,
+    "legit": 2647
+  },
+  "candidates_rejected_as_test_dev_or_holdout_duplicates": 5182,
+  "excluded_manifests": [
+    "ml/spans/corpus_ids.jsonl",
+    "ml/dev/dev_ids.jsonl",
+    "ml/dev/dev_ko2_ids.jsonl",
+    "ml/fusion/holdout_ids.jsonl"
+  ],
+  "inputs_sha256": {
+    "kor_smishing.csv": "e33c76044be3b9a0b177b5d0d2d3886e1d376057dc676da2cc457b0d7aa77a5f"
+  },
+  "overlap_with_classifier_eval_sets": {
+    "ko": 23
+  },
+  "source": {
+    "name": "jmjmjm3/kor-smishing-message (Hugging Face, rev 895a168)",
+    "license": "CC BY-NC-SA 4.0"
+  }
+}

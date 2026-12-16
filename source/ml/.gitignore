@@ -1,0 +1,7 @@
+data/raw/
+data/processed/
+artifacts/
+node_check/
+dev/.cache/
+__pycache__/
+*.log

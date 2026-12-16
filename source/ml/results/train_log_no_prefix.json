@@ -1,0 +1,52 @@
+{
+  "args": {
+    "lr": 5e-05,
+    "epochs": 3,
+    "batch": 32,
+    "max_len": 128,
+    "prefix": "",
+    "synthetic_repeat": 4,
+    "en_cap": 4000,
+    "threads": 8,
+    "seed": 13,
+    "no_save": false,
+    "out": "run_lr5e-5"
+  },
+  "train_rows": 13196,
+  "epochs": [
+    {
+      "ealvaradob_texts": 0.9886908759061247,
+      "synthetic_en": 1.0,
+      "synthetic_es": 1.0,
+      "synthetic_ko": 1.0,
+      "uci_sms": 0.981478463961762,
+      "macro_auc": 0.9940338679735774,
+      "val_loss": 0.1405034144139398,
+      "epoch": 1,
+      "elapsed_s": 723
+    },
+    {
+      "ealvaradob_texts": 0.9954881737463482,
+      "synthetic_en": 1.0,
+      "synthetic_es": 1.0,
+      "synthetic_ko": 1.0,
+      "uci_sms": 0.9866927380370429,
+      "macro_auc": 0.9964361823566783,
+      "val_loss": 0.08393612293976419,
+      "epoch": 2,
+      "elapsed_s": 1462
+    },
+    {
+      "ealvaradob_texts": 0.997258811577733,
+      "synthetic_en": 1.0,
+      "synthetic_es": 1.0,
+      "synthetic_ko": 1.0,
+      "uci_sms": 0.9768616587909401,
+      "macro_auc": 0.9948240940737346,
+      "val_loss": 0.07940282968377094,
+      "epoch": 3,
+      "elapsed_s": 2176
+    }
+  ],
+  "best_epoch": 2
+}

@@ -1,0 +1,4 @@
+# Dev texts include Korean (CC BY-NC-SA 4.0) and Spanish (GPL, machine-translated)
+# rows; dev_ids.jsonl is the committed manifest. Rebuild with build_dev.py.
+dev.jsonl
+dev_ko2.jsonl

@@ -1,0 +1,47 @@
+{
+  "texts": 2539,
+  "configs": {
+    "matmul_gather_int8": {
+      "mb": 35.99,
+      "mean_abs_dp": 0.00984,
+      "p99_abs_dp": 0.3348,
+      "decision_flips_at_0.5": 23
+    },
+    "matmul_gather_int8_per_channel": {
+      "mb": 36.2,
+      "mean_abs_dp": 0.00559,
+      "p99_abs_dp": 0.2062,
+      "decision_flips_at_0.5": 17
+    },
+    "matmul_uint8_gather_uint8": {
+      "mb": 35.99,
+      "mean_abs_dp": 0.00575,
+      "p99_abs_dp": 0.2395,
+      "decision_flips_at_0.5": 15
+    },
+    "matmul_int8_only": {
+      "mb": 77.88,
+      "mean_abs_dp": 0.00986,
+      "p99_abs_dp": 0.3327,
+      "decision_flips_at_0.5": 24
+    },
+    "matmul_int8_per_channel_only": {
+      "mb": 78.09,
+      "mean_abs_dp": 0.00515,
+      "p99_abs_dp": 0.2162,
+      "decision_flips_at_0.5": 13
+    },
+    "matmul_gather_uint8_per_channel": {
+      "mb": 36.22,
+      "mean_abs_dp": 0.00488,
+      "p99_abs_dp": 0.1495,
+      "decision_flips_at_0.5": 13
+    },
+    "matmul_gather_int8_per_channel_reduce_range": {
+      "mb": 36.2,
+      "mean_abs_dp": 0.00509,
+      "p99_abs_dp": 0.1809,
+      "decision_flips_at_0.5": 14
+    }
+  }
+}

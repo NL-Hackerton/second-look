@@ -1,0 +1,50 @@
+{
+  "seed": 20261218,
+  "per_class": 40,
+  "counts": {
+    "en": {
+      "scam": 40,
+      "legit": 40
+    },
+    "ko": {
+      "scam": 40,
+      "legit": 40
+    },
+    "es": {
+      "scam": 40,
+      "legit": 40
+    }
+  },
+  "candidates_rejected_as_test_or_dev_duplicates": {
+    "en": 54,
+    "ko": 4425,
+    "es": 0
+  },
+  "inputs_sha256": {
+    "sms_spam_mexico_dataset.csv": "0f97666f9b44b0aa35e0a860788d27fed47f814c2b8a3904da3ca8e9f778481f",
+    "eval_en_phish_texts.jsonl": "f38fe42ff008ddfd0db81d87533b9658e59f003bd8da8dd2b4b7d640846d9fee",
+    "kor_smishing.csv": "e33c76044be3b9a0b177b5d0d2d3886e1d376057dc676da2cc457b0d7aa77a5f"
+  },
+  "overlap_with_classifier_eval_sets": {
+    "en": "all 80 rows come from the classifier eval split en_phish_texts (held out from training and selection)",
+    "ko": 20,
+    "es": "all 80 rows come from the classifier eval set es_mx (300 messages; never used for training)"
+  },
+  "sources": {
+    "en": {
+      "name": "ealvaradob/phishing-dataset texts.json, held-out eval split of ml/data/prepare.py (seed 42)",
+      "license": "Apache-2.0",
+      "redistributable": true
+    },
+    "ko": {
+      "name": "jmjmjm3/kor-smishing-message (Hugging Face, rev 895a168)",
+      "license": "CC BY-NC-SA 4.0",
+      "redistributable": false
+    },
+    "es": {
+      "name": "SMS Spam Mexico (Kaggle, aldoivan), dataset.csv",
+      "license": "CC BY-SA 4.0",
+      "redistributable": false
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Downloads (re-fetched by build_corpus.py at pinned revisions)
+raw/
+# Full corpus and annotator batches carry Korean (CC BY-NC-SA 4.0) and
+# Spanish (GPL, machine-translated) texts; corpus_ids.jsonl is the committed
+# manifest. English batches (CC BY 4.0) are committed.
+corpus.jsonl
+batches/ko_*.json
+batches/es_*.json
+# Annotations quote the restricted texts too.
+annot_*.jsonl
+# Scorer dry-run output
+dryrun/

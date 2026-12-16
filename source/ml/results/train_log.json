@@ -1,0 +1,52 @@
+{
+  "args": {
+    "lr": 5e-05,
+    "epochs": 3,
+    "batch": 32,
+    "max_len": 128,
+    "prefix": "query: ",
+    "synthetic_repeat": 4,
+    "en_cap": 4000,
+    "threads": 8,
+    "seed": 13,
+    "no_save": false,
+    "out": "run_lr5e-5_query"
+  },
+  "train_rows": 13196,
+  "epochs": [
+    {
+      "ealvaradob_texts": 0.99163179916318,
+      "synthetic_en": 1.0,
+      "synthetic_es": 1.0,
+      "synthetic_ko": 1.0,
+      "uci_sms": 0.9891912443647819,
+      "macro_auc": 0.9961646087055923,
+      "val_loss": 0.10460411894654942,
+      "epoch": 1,
+      "elapsed_s": 745
+    },
+    {
+      "ealvaradob_texts": 0.9963066274084406,
+      "synthetic_en": 1.0,
+      "synthetic_es": 1.0,
+      "synthetic_ko": 1.0,
+      "uci_sms": 0.9934278420509478,
+      "macro_auc": 0.9979468938918776,
+      "val_loss": 0.07907381296002311,
+      "epoch": 2,
+      "elapsed_s": 1487
+    },
+    {
+      "ealvaradob_texts": 0.997042432173379,
+      "synthetic_en": 1.0,
+      "synthetic_es": 1.0,
+      "synthetic_ko": 1.0,
+      "uci_sms": 0.9958720330237358,
+      "macro_auc": 0.9985828930394229,
+      "val_loss": 0.0752780525623254,
+      "epoch": 3,
+      "elapsed_s": 2230
+    }
+  ],
+  "best_epoch": 3
+}

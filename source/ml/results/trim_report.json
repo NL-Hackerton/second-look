@@ -1,0 +1,52 @@
+{
+  "kept_pieces": 35850,
+  "original_pieces": 250002,
+  "corpora": {
+    "eval_en_phish_texts": {
+      "texts": 1930,
+      "token_mismatches": 0
+    },
+    "eval_en_synthetic": {
+      "texts": 138,
+      "token_mismatches": 0
+    },
+    "eval_es_mt_uci": {
+      "texts": 1018,
+      "token_mismatches": 0
+    },
+    "eval_es_mx": {
+      "texts": 300,
+      "token_mismatches": 0
+    },
+    "eval_es_synthetic": {
+      "texts": 125,
+      "token_mismatches": 0
+    },
+    "eval_ko_dv": {
+      "texts": 73,
+      "token_mismatches": 0
+    },
+    "eval_ko_jm": {
+      "texts": 4000,
+      "token_mismatches": 0
+    },
+    "eval_ko_synthetic": {
+      "texts": 152,
+      "token_mismatches": 0
+    },
+    "eval_uci_test": {
+      "texts": 1031,
+      "token_mismatches": 0
+    },
+    "train": {
+      "texts": 20536,
+      "token_mismatches": 0
+    },
+    "val": {
+      "texts": 2539,
+      "token_mismatches": 0
+    }
+  },
+  "logit_max_abs_diff_on_sample": 0.0,
+  "sample_size": 704
+}

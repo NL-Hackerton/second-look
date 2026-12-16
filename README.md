@@ -6,7 +6,7 @@ Live app: **https://nl-hackerton.github.io/second-look/** (no account, no instal
 
 Demo video (captions, no narration): **https://youtu.be/H0IDhVkzkqo**
 
-This repository holds the compiled static build of the app plus its public documentation: architecture (`docs/ARCHITECTURE.md`), evaluation (`docs/EVALUATION.md` and `docs/eval/`), the list of unit tests (`docs/TESTS.md`), classifier results (`ml/RESULTS.md`, `ml/DATA.md`) and the model card (`models/second-look-classifier/MODEL_CARD.md`). It was built for the AI for Humanity hackathon (Devpost, December 2026).
+This repository holds the compiled static build of the app (repository root), its source code (`source/app/` for the web app, `source/ml/` for training, evaluation and data-building scripts; MIT License) and its documentation: architecture (`docs/ARCHITECTURE.md`), evaluation (`docs/EVALUATION.md` and `docs/eval/`), the list of unit tests (`docs/TESTS.md`), classifier results (`ml/RESULTS.md`, `ml/DATA.md`) and the model card (`models/second-look-classifier/MODEL_CARD.md`). It was built for the AI for Humanity hackathon (Devpost, December 2026).
 
 | Check: evidence, tactics and risk | Practice: graded drill from the same message | Korean, phone width |
 |---|---|---|
@@ -129,11 +129,21 @@ cd second-look
 python3 -m http.server 8080      # then open http://localhost:8080/
 ```
 
-This repository holds the compiled build plus the evaluation and architecture documents. The source repository (app, training and evaluation scripts, 288 unit tests) is kept private during judging; the evaluation pages cite the scripts that produced every number, and [docs/TESTS.md](docs/TESTS.md) lists every unit test by name.
+From source (Node 22.18 or newer):
+
+```sh
+cd source/app
+npm install
+npm test           # 288 Vitest unit tests
+npm run dev        # development server
+npm run build      # static build in dist/
+```
+
+Training and evaluation scripts are in `source/ml/` (see `ml/DATA.md` and `ml/RESULTS.md`). Datasets under non-commercial or copyleft licenses are not included; their build scripts re-download them at pinned revisions and their committed manifests list only ids and hashes. [docs/TESTS.md](docs/TESTS.md) lists every unit test by name.
 
 ## Adding a new tactic
 
-1. **Taxonomy**: add the ID to `TACTIC_IDS` and a full entry (name, definition, why it works, safe action in en, ko, es) in `app/src/engine/taxonomy.ts`, and its lead sentence in `app/src/engine/explain.ts`.
-2. **Lexicons**: add weighted patterns to `app/src/engine/lexicon/en.ts`, `ko.ts` and `es.ts`.
-3. **Drills**: annotate at least one drill per language in `app/src/gym/bank/*.json` (UTF-16 offsets; spans must not start or end on whitespace).
-4. **Tests**: add a sample in `app/src/engine/samples.ts` that lists the new tactic, then run `npm test`. The suite fails until every language has lexicon coverage and drills for the tactic, every taxonomy field is filled, and the samples detect their listed tactics.
+1. **Taxonomy**: add the ID to `TACTIC_IDS` and a full entry (name, definition, why it works, safe action in en, ko, es) in `source/app/src/engine/taxonomy.ts`, and its lead sentence in `source/app/src/engine/explain.ts`.
+2. **Lexicons**: add weighted patterns to `source/app/src/engine/lexicon/en.ts`, `ko.ts` and `es.ts`.
+3. **Drills**: annotate at least one drill per language in `source/app/src/gym/bank/*.json` (UTF-16 offsets; spans must not start or end on whitespace).
+4. **Tests**: add a sample in `source/app/src/engine/samples.ts` that lists the new tactic, then run `npm test`. The suite fails until every language has lexicon coverage and drills for the tactic, every taxonomy field is filled, and the samples detect their listed tactics.
